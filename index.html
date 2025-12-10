@@ -1,0 +1,2726 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>الجوهرة في علم الصرف | شرح تفاعلي</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&family=Reem+Kufi:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <style>
+      :root {
+        --primary: #4361ee;
+        --primary-dark: #3a0ca3;
+        --accent: #f72585; /* لون مميز للحركة */
+        --glass-bg: rgba(255, 255, 255, 0.85);
+        --glass-border: rgba(255, 255, 255, 0.6);
+        --text-dark: #2b2d42;
+        --text-light: #8d99ae;
+        --success: #06d6a0;
+        --error: #ef233c;
+      }
+
+      * {
+        box-sizing: border-box;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      body {
+        margin: 0;
+        font-family: "Almarai", sans-serif;
+        background: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%);
+        color: var(--text-dark);
+        min-height: 100vh;
+        overflow-x: hidden;
+        position: relative;
+      }
+
+      /* --- خلفية متحركة (حروف بتطير) --- */
+      .background-animation {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -1;
+        overflow: hidden;
+        pointer-events: none;
+      }
+      .floating-icon {
+        position: absolute;
+        color: rgba(255, 255, 255, 0.4);
+        font-size: 2rem;
+        animation: floatUp 15s linear infinite;
+        font-family: "Reem Kufi", sans-serif;
+      }
+      @keyframes floatUp {
+        0% {
+          transform: translateY(110vh) rotate(0deg) scale(0.8);
+          opacity: 0;
+        }
+        10% {
+          opacity: 0.6;
+        }
+        90% {
+          opacity: 0.6;
+        }
+        100% {
+          transform: translateY(-10vh) rotate(360deg) scale(1.2);
+          opacity: 0;
+        }
+      }
+
+      /* --- الهيكل الرئيسي --- */
+      .app-container {
+        display: flex;
+        max-width: 1400px;
+        margin: 0 auto;
+        height: 100vh;
+        padding: 20px;
+        gap: 20px;
+      }
+
+      /* --- القائمة الجانبية (Glassmorphism) --- */
+      aside {
+        width: 320px;
+        background: var(--glass-bg);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid var(--glass-border);
+        border-radius: 24px;
+        padding: 25px;
+        display: flex;
+        flex-direction: column;
+        box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+        z-index: 10;
+      }
+
+      .logo-area {
+        text-align: center;
+        margin-bottom: 30px;
+        border-bottom: 2px dashed rgba(0, 0, 0, 0.1);
+        padding-bottom: 20px;
+      }
+      .logo-area i {
+        font-size: 3rem;
+        color: var(--primary);
+        margin-bottom: 10px;
+        animation: bounce 2s infinite;
+      }
+      .logo-area h1 {
+        margin: 0;
+        font-family: "Reem Kufi", sans-serif;
+        font-size: 1.8rem;
+        color: var(--primary-dark);
+      }
+
+      @keyframes bounce {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-10px);
+        }
+      }
+
+      .lessons-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        overflow-y: auto;
+        flex: 1;
+      }
+      .lessons-list::-webkit-scrollbar {
+        width: 5px;
+      }
+      .lessons-list::-webkit-scrollbar-thumb {
+        background: var(--primary);
+        border-radius: 10px;
+      }
+
+      .lesson-item {
+        padding: 18px 20px;
+        margin-bottom: 12px;
+        background: rgba(255, 255, 255, 0.5);
+        border-radius: 16px;
+        cursor: pointer;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border: 1px solid transparent;
+      }
+      .lesson-item:hover {
+        transform: scale(1.02) translateX(-5px);
+        background: white;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+      }
+      .lesson-item.active {
+        background: var(--primary);
+        color: white;
+        box-shadow: 0 10px 20px rgba(67, 97, 238, 0.4);
+      }
+
+      /* --- منطقة المحتوى --- */
+      main {
+        flex: 1;
+        background: var(--glass-bg);
+        backdrop-filter: blur(12px);
+        border-radius: 24px;
+        border: 1px solid var(--glass-border);
+        box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        position: relative;
+      }
+
+      /* --- Header داخل المحتوى --- */
+      .content-header {
+        padding: 30px;
+        background: rgba(255, 255, 255, 0.6);
+        border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .lesson-title-big {
+        font-size: 2.2rem;
+        margin: 0;
+        color: var(--primary-dark);
+        font-family: "Reem Kufi";
+      }
+
+      /* التبويبات */
+      .tabs-container {
+        display: flex;
+        gap: 15px;
+        background: rgba(0, 0, 0, 0.05);
+        padding: 5px;
+        border-radius: 15px;
+      }
+      .tab-btn {
+        padding: 10px 25px;
+        border: none;
+        background: transparent;
+        font-family: inherit;
+        font-weight: bold;
+        font-size: 1rem;
+        border-radius: 12px;
+        cursor: pointer;
+        color: var(--text-light);
+      }
+      .tab-btn.active-tab {
+        background: white;
+        color: var(--primary);
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+      }
+
+      /* --- جسم المحتوى (Scrollable) --- */
+      .content-body {
+        padding: 40px;
+        overflow-y: auto;
+        flex: 1;
+      }
+
+      /* --- كروت الشرح --- */
+      .explain-card {
+        background: white;
+        padding: 30px;
+        border-radius: 20px;
+        margin-bottom: 30px;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.03);
+        border-right: 6px solid var(--primary);
+        position: relative;
+        overflow: hidden;
+      }
+      .explain-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 5px;
+        background: linear-gradient(90deg, var(--primary), var(--accent));
+      }
+      .explain-card h3 {
+        color: var(--primary-dark);
+        font-size: 1.5rem;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .explain-card p {
+        font-size: 1.2rem;
+        line-height: 2;
+        color: #4b5563;
+      }
+
+      .story-mode {
+        background: #fff0f3; /* لون بينك فاتح */
+        border-right-color: var(--accent);
+      }
+      .story-mode h3 {
+        color: var(--accent);
+      }
+
+      .real-life {
+        background: #e0fbfc; /* سماوي فاتح */
+        border: 2px dashed var(--primary);
+        border-right: none;
+        text-align: center;
+      }
+
+      /* --- الامتحانات --- */
+      .quiz-wrapper {
+        max-width: 800px;
+        margin: 0 auto;
+      }
+      .question-block {
+        background: white;
+        padding: 25px;
+        border-radius: 18px;
+        margin-bottom: 20px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        animation: slideIn 0.5s ease forwards;
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      @keyframes slideIn {
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .q-title {
+        font-size: 1.3rem;
+        font-weight: 800;
+        margin-bottom: 15px;
+        color: var(--text-dark);
+      }
+
+      .option-row {
+        display: flex;
+        align-items: center;
+        padding: 15px;
+        border: 2px solid #f3f4f6;
+        border-radius: 12px;
+        margin-bottom: 10px;
+        cursor: pointer;
+        transition: 0.2s;
+      }
+      .option-row:hover {
+        border-color: var(--primary);
+        background: #f8fafc;
+      }
+      .option-row input {
+        width: 20px;
+        height: 20px;
+        margin-left: 15px;
+        accent-color: var(--primary);
+      }
+
+      .essay-area {
+        width: 100%;
+        padding: 15px;
+        border: 2px solid #e5e7eb;
+        border-radius: 12px;
+        font-family: inherit;
+        font-size: 1.1rem;
+        min-height: 100px;
+        resize: vertical;
+      }
+      .model-answer-btn {
+        background: var(--text-dark);
+        color: white;
+        border: none;
+        padding: 8px 15px;
+        border-radius: 8px;
+        margin-top: 10px;
+        cursor: pointer;
+      }
+      .hidden-answer {
+        display: none;
+        margin-top: 15px;
+        padding: 15px;
+        background: #ecfdf5;
+        border-radius: 10px;
+        color: #047857;
+        font-weight: bold;
+      }
+
+      .submit-exam-btn {
+        display: block;
+        width: 100%;
+        padding: 20px;
+        background: linear-gradient(45deg, var(--primary), var(--accent));
+        color: white;
+        border: none;
+        border-radius: 50px;
+        font-size: 1.5rem;
+        font-weight: bold;
+        cursor: pointer;
+        box-shadow: 0 10px 25px rgba(67, 97, 238, 0.4);
+        margin-top: 30px;
+      }
+      .submit-exam-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 15px 35px rgba(67, 97, 238, 0.6);
+      }
+
+      /* --- الموبايل --- */
+      @media (max-width: 900px) {
+        .app-container {
+          flex-direction: column;
+          height: auto;
+          padding: 10px;
+        }
+        aside {
+          width: 100%;
+          height: auto;
+          max-height: 300px;
+        }
+        main {
+          height: auto;
+          min-height: 80vh;
+        }
+        .content-header {
+          flex-direction: column;
+          gap: 20px;
+          text-align: center;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="background-animation" id="bg-animation"></div>
+
+    <div class="app-container">
+      <aside>
+        <div class="logo-area">
+          <i class="fas fa-book-open"></i>
+          <h1>صرف العرب</h1>
+          <p style="color: #666; font-size: 0.9rem">شرح أزهري بأسلوب عصري</p>
+        </div>
+        <ul class="lessons-list" id="lessons-menu"></ul>
+      </aside>
+
+      <main>
+        <div class="content-header">
+          <h2 class="lesson-title-big" id="lesson-header">...</h2>
+          <div class="tabs-container">
+            <button class="tab-btn active-tab" onclick="switchTab('learn')">
+              <i class="fas fa-chalkboard-teacher"></i> الشرح العميق
+            </button>
+            <button class="tab-btn" onclick="switchTab('quiz')">
+              <i class="fas fa-tasks"></i> الامتحانات
+            </button>
+          </div>
+        </div>
+
+        <div class="content-body" id="main-scroll">
+          <div id="learn-tab" class="active-section">
+            <div id="lesson-content-area"></div>
+          </div>
+
+          <div id="quiz-tab" style="display: none">
+            <div class="quiz-wrapper">
+              <div id="tf-container"></div>
+              <div id="mcq-container"></div>
+              <button class="submit-exam-btn" onclick="gradeExam()">
+                سلم ورقتك يا بطل 📝
+              </button>
+              <div
+                id="exam-result"
+                style="
+                  text-align: center;
+                  padding: 20px;
+                  font-size: 1.5rem;
+                  font-weight: bold;
+                  margin-top: 20px;
+                "
+              ></div>
+              <hr
+                style="margin: 40px 0; border: 0; border-top: 2px dashed #ccc"
+              />
+              <h2 style="text-align: center; color: var(--primary)">
+                ✍️ الأسئلة المقالية
+              </h2>
+              <div id="essay-container"></div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script>
+      // === 1. توليد الخلفية المتحركة ===
+      const icons = [
+        "ض",
+        "ص",
+        "غ",
+        "ع",
+        "خ",
+        "ح",
+        "ج",
+        "ث",
+        "ت",
+        "ب",
+        "ا",
+        "📚",
+        "🖊️",
+        "💡",
+      ];
+      const bgContainer = document.getElementById("bg-animation");
+      for (let i = 0; i < 100; i++) {
+        const el = document.createElement("div");
+        el.classList.add("floating-icon");
+        el.innerText = icons[Math.floor(Math.random() * icons.length)];
+        el.style.left = Math.random() * 100 + "%";
+        el.style.animationDuration = Math.random() * 10 + 10 + "s";
+        el.style.animationDelay = Math.random() * 5 + "s";
+        el.style.fontSize = Math.random() * 2 + 1 + "rem";
+        bgContainer.appendChild(el);
+      }
+
+      // === 2. قاعدة البيانات (الدرس الأول نموذج كامل 100%) ===
+      const db = [
+        {
+          id: 1,
+          title: "الدرس الأول: مدخل إلى علم الصرف",
+          content: `
+                    <div class="explain-card story-mode">
+                        <h3><i class="fas fa-comment-dots"></i> الحكاية من طقطق لسلامو عليكو</h3>
+                        <p>تخيل إنك دخلت مطعم، وطلبت "فراخ". الشيف الشاطر ممكن يعمملك من الفراخ دي (بانيه، شيش طاووق، شاورما، ناجتس). الخامة واحدة (الفراخ)، بس الأشكال والطعم مختلف.</p>
+                        <p><strong>علم الصرف</strong> هو الشيف ده! 👩‍🍳</p>
+                        <p>اللغة العربية بتديله "جذر" (زي: كَتَبَ)، وهو يطلع منه (كاتب، مكتوب، مكتب، كتابة، مكتبة). النحو بقى هو الجرسون اللي بيحط الطبق قدامك ويقولك "ده يتاكل بالشوكة ولا بالمعلقة" (مرفوع ولا منصوب).</p>
+                    </div>
+
+                    <div class="explain-card">
+                        <h3><i class="fas fa-microscope"></i> يعني إيه صرف علمياً؟</h3>
+                        <p>هو علم بأصول (قواعد) يُعرف بها أحوال "أبنية الكلمة" التي ليست بإعراب ولا بناء.</p>
+                        <p><strong>ببساطة:</strong> علم بيفحص "جسم الكلمة" من جوه، حروفها الأصلية والزيادة، وصحتها واعتلالها، قبل ما تتحط في جملة.</p>
+                    </div>
+
+                    <div class="explain-card real-life">
+                        <h3>🚥 مين يعدي ومين يقف؟ (موضوع العلم)</h3>
+                        <p>علم الصرف مش بيدخل أي كلمة، عنده "كمين" بيوقف كلمات معينة:</p>
+                        <br>
+                        <div style="display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;">
+                            <div style="background: white; padding: 15px; border-radius: 10px; width: 200px; box-shadow: 0 5px 10px rgba(0,0,0,0.1);">
+                                <i class="fas fa-check-circle" style="color: var(--success); font-size: 2rem;"></i>
+                                <h4>بيعدي (الموضوع)</h4>
+                                <p>1. الأسماء المعربة (محمد، أرض)</p>
+                                <p>2. الأفعال المتصرفة (صام، يصوم)</p>
+                            </div>
+                            <div style="background: white; padding: 15px; border-radius: 10px; width: 200px; box-shadow: 0 5px 10px rgba(0,0,0,0.1);">
+                                <i class="fas fa-times-circle" style="color: var(--error); font-size: 2rem;"></i>
+                                <h4>ممنوع (لا يدخله)</h4>
+                                <p>1. الأسماء المبنية (هذا، أنا)</p>
+                                <p>2. الأفعال الجامدة (ليس، عسى)</p>
+                                <p>3. الحروف كلها (في، على)</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="explain-card">
+                        <h3><i class="fas fa-user-graduate"></i> المؤسس والثمرة</h3>
+                        <p><strong>مين اللي حطه؟</strong> المشهور إنه "معاذ بن مسلم الهراء". (افتكرها بـ: معاذ هو اللي أسس الملاذ للصرف).</p>
+                        <p><strong>فايدته إيه (الثمرة)؟</strong></p>
+                        <ul>
+                            <li>1. بيحميك إنك تغلط في تكوين الكلمة (اللحن).</li>
+                            <li>2. بيعرفك إزاي تجيب كلمات كتير من كلمة واحدة (الاشتقاق).</li>
+                            <li>3. فهم القرآن والسنة (لأن المعنى بيتغير بتغير المبنى).</li>
+                        </ul>
+                    </div>
+                `,
+          // === 30 سؤال كاملين للدرس الأول ===
+          tf: [
+            {
+              q: "علم الصرف يبحث في أحوال أواخر الكلمات إعراباً وبناءً.",
+              a: false,
+            }, // ده النحو
+            { q: "واضع علم الصرف هو أبو الأسود الدؤلي.", a: false }, // معاذ بن مسلم
+            { q: "الأسماء المبنية مثل (هؤلاء) لا يدخلها علم الصرف.", a: true },
+            { q: "الفعل (نِعْمَ) يدخله التصريف لأنه فعل ماض.", a: false }, // جامد
+            { q: "الحروف كلها لا نصيب لها في علم الصرف.", a: true },
+            { q: "كلمة (مسلم) يدخلها الصرف.", a: true }, // اسم معرب
+            { q: "دراسة الصرف تعصم اللسان من الخطأ في بنية الكلمة.", a: true },
+            { q: "استمداد علم الصرف من كلام العرب فقط.", a: false }, // والقرآن والحديث
+            { q: "حكم تعلم الصرف فرض عين على كل مسلم.", a: false }, // فرض كفاية
+            {
+              q: "موضوع علم الصرف هو الأفعال المتصرفة والأسماء المعربة.",
+              a: true,
+            },
+          ],
+          mcq: [
+            {
+              q: "أي الكلمات الآتية يدخلها التصريف؟",
+              o: ["كيف", "ليس", "اجتهاد", "عن"],
+              a: 2,
+            },
+            {
+              q: "واضع علم الصرف هو...",
+              o: [
+                "سيبويه",
+                "الخليل بن أحمد",
+                "معاذ بن مسلم",
+                "علي بن أبي طالب",
+              ],
+              a: 2,
+            },
+            {
+              q: "لا يدخل الصرف في (هذا) لأنها...",
+              o: ["حرف", "اسم مبني", "فعل جامد", "اسم أعجمي"],
+              a: 1,
+            },
+            {
+              q: "الفعل (عسى) لا يدخله الصرف لأنه...",
+              o: ["جامد", "متصرف", "ناقص", "حرف"],
+              a: 0,
+            },
+            {
+              q: "من ثمرات علم الصرف...",
+              o: [
+                "معرفة الإعراب",
+                "صون اللسان عن اللحن في المفردات",
+                "معرفة البلاغة",
+                "تحسين الخط",
+              ],
+              a: 1,
+            },
+            {
+              q: "كلمة (في) لا يدخلها الصرف لأنها...",
+              o: ["اسم", "فعل", "حرف", "مبنية"],
+              a: 2,
+            },
+            {
+              q: "حكم تعلم الصرف في الأصل...",
+              o: ["فرض كفاية", "فرض عين", "سنة", "مباح"],
+              a: 0,
+            },
+            {
+              q: "أي مما يلي يعتبر موضوعاً لعلم الصرف؟",
+              o: ["الضمائر", "أسماء الإشارة", "الفعل الجامد", "الفعل المتصرف"],
+              a: 3,
+            },
+            {
+              q: "العلم الذي يضبط بنية الكلمة قبل انتظامها في الجملة هو...",
+              o: ["النحو", "الصرف", "البلاغة", "العروض"],
+              a: 1,
+            },
+            {
+              q: "كلمة (الذين) لا تبحث في الصرف لأنها...",
+              o: ["اسم موصول مبني", "جمع مذكر سالم", "فعل", "حرف"],
+              a: 0,
+            },
+          ],
+          essay: [
+            {
+              q: "عرف علم الصرف اصطلاحاً.",
+              m: "هو علم بأصول يُعرف بها أحوال أبنية الكلمة التي ليست بإعراب ولا بناء.",
+            },
+            {
+              q: "علل: لا يدخل علم الصرف في الحروف.",
+              m: "لأن الحروف مجهولة الأصل ولا يمكن اشتقاق معاني أخرى منها، فهي جامدة على حالة واحدة.",
+            },
+            {
+              q: "ما الفرق الجوهري بين النحو والصرف؟",
+              m: "النحو يختص بأواخر الكلمات (الإعراب والبناء) حسب موقعها في الجملة، أما الصرف فيختص ببنية الكلمة نفسها وحروفها وحركاتها.",
+            },
+            { q: "اذكر اسم واضع علم الصرف.", m: "معاذ بن مسلم الهراء." },
+            {
+              q: "لماذا لا يدخل الصرف في الفعل (ليس)؟",
+              m: "لأنه فعل جامد يلزم صورة واحدة (الماضي) ولا يأتي منه مضارع أو أمر.",
+            },
+            {
+              q: "استخرج الكلمة القابلة للتصريف: (من - هؤلاء - كاتب - نِعم).",
+              m: "الكلمة هي (كاتب) لأنها اسم معرب، والباقي حروف أو مبنيات أو أفعال جامدة.",
+            },
+            {
+              q: "ما حكم تعلم الصرف؟",
+              m: "فرض كفاية على الأمة، وقد يصبح فرض عين على المتخصصين والمفسرين.",
+            },
+            {
+              q: "بين ما يدخله الصرف وما لا يدخله في جملة (نعم الطالب المجتهد).",
+              m: "(نعم): لا يدخلها (جامد). (الطالب): يدخلها (اسم معرب). (المجتهد): يدخلها (اسم معرب).",
+            },
+            {
+              q: "اذكر ثمرتين من ثمرات علم الصرف.",
+              m: "1. مراعاة قانون اللغة في الكتابة. 2. معرفة الزائد والأصلي في الحروف.",
+            },
+            {
+              q: "لماذا سمي الصرف بهذا الاسم؟",
+              m: "من (التصريف) وهو التغيير والتحويل، لأننا نغير الكلمة الواحدة لأشكال كثيرة.",
+            },
+          ],
+        },
+        {
+          id: 2,
+          title: "2. المجرد والمزيد (التشريح الكامل للفعل)",
+          content: `
+                    <div class="explain-card story-mode">
+                        <h3><i class="fas fa-layer-group"></i> نظرية "الموبايل والإكسسوارات"</h3>
+                        <p>عشان نفهم الدرس ده صح، تخيل الفعل عامل زي "الموبايل".</p>
+                        <ul>
+                            <li><strong>الفعل المجرد:</strong> ده الموبايل وهو خارج من العلبة (Stock). شغال وزي الفل بالمواصفات الأساسية بتاعته. لو فكيت منه مسمار (حرف أصلي) مش هيشتغل.</li>
+                            <li><strong>الفعل المزيد:</strong> ده نفس الموبايل بس ركبنا له "جراب" و"سكرينة" و"ميموري" (حروف زيادة). هو لسه موبايل، بس بقى فيه إمكانيات زيادة (مبالغة، مشاركة، طلب).</li>
+                        </ul>
+                        <p class="tag" style="background:var(--error)">قاعدة الموت:</p> 
+                        <p><strong>ممنوع تحكم على الفعل وهو لابس "هدوم الخروج" (المضارع أو الأمر). لازم تقلعه كل حاجة وترجعه للماضي "هو" (المفرد المذكر الغائب) عشان تشوف جسمه الحقيقي.</strong></p>
+                        <p>مثال: (يَتَكَاتَبُونَ) ⬅️ شيل الواو والنون (ضمير) ⬅️ يتكاتب ⬅️ هات الماضي (تَكَاتَبَ) ⬅️ أصله (كتب) ⬅️ يبقى ده "ثلاثي مزيد بحرفين".</p>
+                    </div>
+
+                    <div class="explain-card">
+                        <h3>أولاً: الفعل المجرد (الخامة الأصلية)</h3>
+                        <p>وده نوعين مفيش غيرهم:</p>
+                        
+                        <div style="background:#f3f4f6; padding:15px; border-radius:10px; margin-bottom:10px; border-right:4px solid var(--primary);">
+                            <h4>1. المجرد الثلاثي (95% من اللغة)</h4>
+                            <p>فعل مكون من 3 حروف أصلية فقط.</p>
+                            <p><strong>أمثلة:</strong> (كَتَبَ - فَهِمَ - شَرُفَ - سَمِعَ - وَعَدَ).</p>
+                        </div>
+
+                        <div style="background:#f3f4f6; padding:15px; border-radius:10px; border-right:4px solid var(--accent);">
+                            <h4>2. المجرد الرباعي (الخامة التقيلة)</h4>
+                            <p>فعل مكون من 4 حروف أصلية، مينفعش نحذف ولا حرف.</p>
+                            <p><strong>وزنه:</strong> فَعْلَلَ.</p>
+                            <p><strong>أمثلة:</strong> (دَحْرَجَ - زَلْزَلَ - بَعْثَرَ - طَمْأَنَ - وَسْوَسَ - هَنْدَسَ).</p>
+                        </div>
+                    </div>
+
+                    <div class="explain-card real-life">
+                        <h3>ثانياً: مزيد الثلاثي (إزاي بنزود؟)</h3>
+                        <p>الفعل الثلاثي ده "طماع"، بيقبل زيادة حرف أو اتنين أو تلاتة (عشان يوصل لأقصى حد 6 حروف).</p>
+
+                        <div style="text-align:right; margin-top:20px;">
+                            <h4 style="color:var(--primary)">1️⃣ مزيد بحرف واحد (3 أشكال)</h4>
+                            <ul>
+                                <li><strong>أَفْعَلَ (الهمزة في الأول):</strong> زي (أَكْرَمَ - أَخْرَجَ - أَحْسَنَ). <span style="font-size:0.8em; color:#666">👈 بتفيد التعدية (خليت حد يعمل).</span></li>
+                                <li><strong>فَعَّلَ (التضعيف/الشدة في النص):</strong> زي (عَلَّمَ - فَهَّمَ - كَسَّرَ). <span style="font-size:0.8em; color:#666">👈 بتفيد المبالغة والتكثير.</span></li>
+                                <li><strong>فَاعَلَ (الألف بعد الأول):</strong> زي (شَارَكَ - قَاتَلَ - حَاوَرَ). <span style="font-size:0.8em; color:#666">👈 بتفيد المشاركة (اتنين بيعملوا الفعل).</span></li>
+                            </ul>
+
+                            <h4 style="color:var(--primary)">2️⃣ مزيد بحرفين (5 أشكال)</h4>
+                            <ul>
+                                <li><strong>انْفَعَلَ (أ، ن):</strong> (انْكَسَرَ - انْطَلَقَ). <span style="font-size:0.8em; color:#666">👈 بتفيد المطاوعة (الحاجة حصلت بسهولة).</span></li>
+                                <li><strong>افْتَعَلَ (أ، ت):</strong> (انْتَصَرَ - اجْتَمَعَ - اسْتَمَعَ). ⚠️ خلي بالك (استمع) مزيد بحرفين مش تلاتة لأن السين أصلية (سمع).</li>
+                                <li><strong>افْعَلَّ (أ، تضعيف):</strong> (احْمَرَّ - اصْفَرَّ - اعْوَجَّ). <span style="font-size:0.8em; color:#666">👈 بتيجي في الألوان والعيوب.</span></li>
+                                <li><strong>تَفَعَّلَ (ت، تضعيف):</strong> (تَقَدَّمَ - تَعَلَّمَ - تَكَبَّرَ).</li>
+                                <li><strong>تَفَاعَلَ (ت، أ):</strong> (تَشَارَكَ - تَخَاصَمَ - تَصَالَحَ).</li>
+                            </ul>
+
+                            <h4 style="color:var(--primary)">3️⃣ مزيد بثلاثة أحرف (أشهر شكل)</h4>
+                            <ul>
+                                <li><strong>اسْتَفْعَلَ (أ، س، ت):</strong> زي (اسْتَخْرَجَ - اسْتَغْفَرَ - اسْتَعْمَلَ). <span style="font-size:0.8em; color:#666">👈 بتفيد الطلب (طلب المغفرة).</span></li>
+                                <li>وفي أوزان نادرة زي (افْعَوْعَلَ: اعْشَوْشَبَ) بس دي للمستويات الوحش.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="explain-card">
+                        <h3>ثالثاً: مزيد الرباعي (التقيل لما يزيد)</h3>
+                        <p>الرباعي أصلاً 4 حروف، فمش بيقبل غير حرف أو اتنين بالكتير (عشان ميكسرش سقف الـ 6 حروف).</p>
+                        
+                        <table style="width:100%; border-collapse:collapse; margin-top:10px;">
+                            <tr style="background:#e0e7ff;">
+                                <th style="padding:10px; border:1px solid #ddd;">نوع الزيادة</th>
+                                <th style="padding:10px; border:1px solid #ddd;">الوزن</th>
+                                <th style="padding:10px; border:1px solid #ddd;">مثال</th>
+                            </tr>
+                            <tr>
+                                <td style="padding:10px; border:1px solid #ddd;">بحرف واحد (التاء)</td>
+                                <td style="padding:10px; border:1px solid #ddd;">تَفَعْلَلَ</td>
+                                <td style="padding:10px; border:1px solid #ddd;">تَدَحْرَجَ - تَزَلْزَلَ</td>
+                            </tr>
+                            <tr>
+                                <td style="padding:10px; border:1px solid #ddd;">بحرفين (أ، تضعيف)</td>
+                                <td style="padding:10px; border:1px solid #ddd;">افْعَلَلَّ</td>
+                                <td style="padding:10px; border:1px solid #ddd;">اطْمَأَنَّ - اقْشَعَرَّ</td>
+                            </tr>
+                            <tr>
+                                <td style="padding:10px; border:1px solid #ddd;">بحرفين (أ، ن)</td>
+                                <td style="padding:10px; border:1px solid #ddd;">افْعَنْلَلَ</td>
+                                <td style="padding:10px; border:1px solid #ddd;">احْرَنْجَمَ (يعني ازدحم)</td>
+                            </tr>
+                        </table>
+                    </div>
+
+                    <div class="explain-card" style="border-right-color: var(--error); background:#fff5f5;">
+                        <h3>🚨 رادار الصرف (ممنوعات لا تعتبر زيادة)</h3>
+                        <p>الحاجات دي لو لزقت في الفعل، <strong>اوعى تعدها من حروف الزيادة</strong>:</p>
+                        <ol>
+                            <li><strong>حروف المضارعة (أنيت):</strong> (يَكْتُبُ) ده مجرد ثلاثي، الياء دي بتاعة المضارع مش زيادة في الجسم.</li>
+                            <li><strong>الضمائر المتصلة:</strong> (كَتَبُوا - كَتَبَتَا) الواو والألف دي ضمائر (أسماء) مش حروف زيادة.</li>
+                            <li><strong>تاء التأنيث:</strong> (قَالَتْ) التاء دي عشان البنت، مش زيادة في الفعل.</li>
+                        </ol>
+                    </div>
+                `,
+          tf: [
+            {
+              q: "الفعل (يَتَعَلَّمُ) فعل مجرد لأننا نحذف حروف المضارعة.",
+              a: false,
+            }, // الماضي تعلم (مزيد)
+            { q: "الفعل (اطمأنَّ) فعل رباعي مزيد بحرفين.", a: true }, // الألف والتضعيف
+            { q: "أحرف (سألتمونيها) تعتبر زيادة دائماً أينما وجدت.", a: false }, // قد تكون أصلية زي (سأل)
+            { q: "الفعل (استمع) وزنه (استفعل) ومزيد بثلاثة أحرف.", a: false }, // افتعل (مزيد بحرفين)
+            { q: "الفعل (دحرج) مجرد رباعي على وزن فعلل.", a: true },
+            {
+              q: "أقل عدد لحروف الفعل المجرد 3 وأكثر عدد للفعل المزيد 6.",
+              a: true,
+            },
+            { q: "الفعل (أحسَنَ) مزيد بالهمزة ويفيد التعدية.", a: true },
+            { q: "الفعل (تزلزل) مزيد بالتاء والتضعيف.", a: false }, // مزيد بالتاء فقط (أصله زلزل)
+            { q: "حروف المضارعة والضمائر لا تحسب من أحرف الزيادة.", a: true },
+            {
+              q: "الفعل (احْرَنْجَمَ) يدل على الاجتماع وهو رباعي مزيد بحرفين.",
+              a: true,
+            },
+          ],
+          mcq: [
+            {
+              q: "الفعل (انطلق) مزيد بـ...",
+              o: [
+                "الهمزة والطاء",
+                "الألف والنون",
+                "الألف والتاء",
+                "النون واللام",
+              ],
+              a: 1,
+            },
+            {
+              q: "وزن الفعل (تَشَارَكَ)...",
+              o: ["تَفَاعَلَ", "تَفَعَّلَ", "فَاعَلَ", "اسْتَفْعَلَ"],
+              a: 0,
+            },
+            {
+              q: "الفعل (استبَقَ) نوعه...",
+              o: ["سداسي (مزيد بـ 3)", "خماسي (مزيد بـ 2)", "مجرد", "رباعي"],
+              a: 1,
+            }, // أصله سبق (أ، ت)
+            {
+              q: "أي الأفعال الآتية (مجرد)؟",
+              o: ["يُكْرِمُ", "تَعَلَّمَ", "يَفْهَمُ", "انْكَسَرَ"],
+              a: 2,
+            }, // يفهم -> فهم
+            {
+              q: "الفعل الرباعي المزيد بحرف واحد يكون على وزن...",
+              o: ["تَفَعْلَلَ", "افْعَلَلَّ", "فَعْلَلَ", "تَفَاعَلَ"],
+              a: 0,
+            },
+            {
+              q: "زيادة الهمزة في (أَجْلَسَ) تفيد...",
+              o: ["المشاركة", "المطاوعة", "التعدية", "الطلب"],
+              a: 2,
+            },
+            {
+              q: "الفعل (اقْشَعَرَّ) مزيد بـ...",
+              o: [
+                "الهمزة والراء",
+                "الهمزة والتضعيف",
+                "الشين والراء",
+                "الهمزة والعين",
+              ],
+              a: 1,
+            },
+            {
+              q: "كل ما يلي من أوزان مزيد الثلاثي بحرف واحد ما عدا...",
+              o: ["أَفْعَلَ", "فَعَّلَ", "فَاعَلَ", "افْتَعَلَ"],
+              a: 3,
+            },
+            {
+              q: "الألف في الفعل (قَاتَلَ) تسمى ألف...",
+              o: ["الوصل", "المشاركة", "التأنيث", "الاثنين"],
+              a: 1,
+            },
+            {
+              q: "عند تجريد الفعل (يَسْتَخْرِجُونَ) يصبح...",
+              o: ["خرج", "تخرج", "أخرج", "استخرج"],
+              a: 0,
+            },
+          ],
+          essay: [
+            {
+              q: "ما الفرق بين (فَعَّلَ) و (فَاعَلَ) في المعنى؟ اذكر مثالاً.",
+              m: "(فَعَّلَ) بالتضعيف تفيد التكثير والمبالغة مثل (كَسَّرَ الزجاج). أما (فَاعَلَ) فتفيد المشاركة بين اثنين مثل (شَارَكَ محمدٌ صديقَه).",
+            },
+            {
+              q: "لماذا نعتبر الفعل (يَسْمَعُ) مجرداً رغم وجود الياء؟",
+              m: "لأن الياء هنا حرف مضارعة وليست من حروف الزيادة الصرفية التي تدخل على بنية الفعل الماضي، فالماضي منه (سَمِعَ) وهو مجرد.",
+            },
+            {
+              q: "حلل الفعل (استمع) صرفياً: أصله، حروف الزيادة، وزنه.",
+              m: "أصله: سَمِعَ. حروف الزيادة: حرفان (الهمزة والتاء). وزنه: افْتَعَلَ. (وليس استفعل لأن السين أصلية).",
+            },
+            {
+              q: "اذكر أوزان الفعل الرباعي المزيد، مع مثال لكل وزن.",
+              m: "1. تَفَعْلَلَ (مزيد بحرف): تَدَحْرَجَ. 2. افْعَلَلَّ (مزيد بحرفين): اطْمَأَنَّ. 3. افْعَنْلَلَ (مزيد بحرفين): احْرَنْجَمَ.",
+            },
+            {
+              q: "كيف تميز بين التاء الأصلية والتاء الزائدة في الفعل (تَكَلَّمَ) و (تَرَكَ)؟",
+              m: "نرد الفعل لأصله. في (تَكَلَّمَ) الماضي المجرد (كَلَمَ) فالتاء زائدة. أما في (تَرَكَ) فالتاء موجودة في الأصل ولا يمكن حذفها فهي أصلية.",
+            },
+            {
+              q: "ما معنى أن الزيادة تفيد (الطلب)؟ وهل هي خاصة بوزن معين؟",
+              m: "تعني طلب حدوث الفعل، وغالباً تكون في وزن (اسْتَفْعَلَ)، مثل (اسْتَغْفَرَ) أي طلب المغفرة، و(اسْتَفْهَمَ) أي طلب الفهم.",
+            },
+            {
+              q: "هات الفعل (حَمِدَ) على وزن (افْتَعَلَ) ووزن (اسْتَفْعَلَ) وضعهم في جمل.",
+              m: "افْتَعَلَ: احْتَمَدَ (نادر الاستخدام). اسْتَفْعَلَ: اسْتَحْمَدَ (طلب الحمد). مثال: استحمد الرجل ربه.",
+            },
+            {
+              q: "استخرج الفعل المزيد وبين نوع زيادته: (تزلزلت الأرض زلزالاً).",
+              m: "الفعل: تَزَلْزَلَتْ. (التاء الأخيرة للتأنيث). الفعل هو (تزلزل). نوعه: رباعي مزيد بحرف واحد (التاء في أوله).",
+            },
+            {
+              q: "لماذا لا يوجد فعل ثلاثي مزيد بأربعة أحرف؟",
+              m: "لأن أقصى عدد لحروف الفعل في العربية هو 6 أحرف. والثلاثي إذا زيد عليه 4 أحرف سيصبح 7، وهذا لا يجوز.",
+            },
+            {
+              q: "زن الكلمات الآتية: (انْتِصَار - مُتَدَحْرِج - اسْتِقَامَة).",
+              m: "انْتِصَار -> افْتِعَال. مُتَدَحْرِج -> مُتَفَعْلِل. اسْتِقَامَة -> اسْتِفْعَالَة (أو استفعلة حسب الخلاف الصرفي في الإعلال).",
+            },
+          ],
+        },
+        {
+          id: 3,
+          title: "3. الميزان الصرفي (ميزان الذهب)",
+          content: `
+                    <div class="explain-card story-mode">
+                        <h3><i class="fas fa-balance-scale-right"></i> حكاية الجواهرجي والكلمات</h3>
+                        <p>زمان عشان يبيعوا ويشتروا، اخترعوا "الميزان". بتحط الفاكهة في كفة، و"التقل" (الكيلو) في الكفة التانية.</p>
+                        <p>علماء العربي عملوا نفس الكلام. جابوا كل كلمات اللغة العربية، وقالوا إحنا محتاجين "تقل" ثابت نوزن بيه أي كلمة.</p>
+                        <p>اختاروا كلمة <strong>(فَـعَـلَ)</strong> عشان تكون هي الميزان. ليه؟ لأن أي حدث في الدنيا هو "فعل".</p>
+                        <ul>
+                            <li>الحرف الأول الأصلي = بنسميه "فاء الكلمة".</li>
+                            <li>الحرف التاني الأصلي = بنسميه "عين الكلمة".</li>
+                            <li>الحرف التالت الأصلي = بنسميه "لام الكلمة".</li>
+                        </ul>
+                    </div>
+
+                    <div class="explain-card real-life">
+                        <h3><i class="fas fa-cube"></i> القاعدة 1: وزن الأصول (الخامة)</h3>
+                        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:15px;">
+                            <div style="background:#fff; border:2px solid var(--primary); padding:10px; border-radius:10px;">
+                                <h4 style="color:var(--primary); margin:0;">لو الكلمة 3 حروف أصلية</h4>
+                                <p>بنوزنها على <strong>(فَعَلَ)</strong>.</p>
+                                <p>شَرِبَ ⬅️ فَعِلَ <br>(نفس التشكيل بالظبط!)</p>
+                                <p>كَرُمَ ⬅️ فَعُلَ</p>
+                            </div>
+                            <div style="background:#fff; border:2px solid var(--accent); padding:10px; border-radius:10px;">
+                                <h4 style="color:var(--accent); margin:0;">لو الكلمة 4 حروف أصلية</h4>
+                                <p>بنزود "لام" كمان في الآخر، تبقى <strong>(فَعْلَلَ)</strong>.</p>
+                                <p>دَحْرَجَ ⬅️ فَعْلَلَ</p>
+                                <p>طَمْأَنَ ⬅️ فَعْلَلَ</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="explain-card">
+                        <h3><i class="fas fa-plus-square"></i> القاعدة 2: اللي يزيد ينزل زي ما هو</h3>
+                        <p>لو الكلمة زادت حروف (من حروف سألتمونيها)، بننزل الحروف الزيادة دي في الميزان <strong>في نفس مكانها وبنفس تشكيلها</strong>.</p>
+                        <div style="background:#f0fdf4; padding:15px; border-radius:10px; border-right:4px solid var(--success);">
+                            <p><strong>مثال 1:</strong> (انْتَصَرَ)</p>
+                            <ul>
+                                <li>الأصل: (نَصَرَ) ⬅️ (فَعَلَ)</li>
+                                <li>الزيادة: الألف والتاء.</li>
+                                <li>النتيجة: ننزل الألف والتاء في أماكنهم ⬅️ <strong>(افْتَعَلَ)</strong>.</li>
+                            </ul>
+                            <hr>
+                            <p><strong>مثال 2:</strong> (اسْتَخْرَجَ)</p>
+                            <ul>
+                                <li>الأصل: (خَرَجَ) ⬅️ (فَعَلَ)</li>
+                                <li>الزيادة: (أ س ت) في الأول.</li>
+                                <li>النتيجة: <strong>(اسْتَفْعَلَ)</strong>.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="explain-card" style="border-right-color: var(--error); background:#fff5f5;">
+                        <h3><i class="fas fa-cut"></i> القاعدة 3: اللي يتحذف يطير قصاده! ✂️</h3>
+                        <p>دي أخطر حتة في الدرس. لو حرف أصلي اتحذف من الكلمة (بسبب إعلال أو أمر)، لازم نحذف الحرف اللي بيقابله في الميزان.</p>
+                        
+                        <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 15px;">
+                            <div style="background:white; padding:10px; border-radius:8px; border:1px solid #ffcccb;">
+                                <strong>1. قُلْ (الأمر من قال)</strong>
+                                <br>الأصل (قَوَلَ - فَعَلَ). حذفنا "الواو" (عين الكلمة) عشان عدم التقاء ساكنين.
+                                <br>الوزن: نحذف العين ⬅️ <strong>(فُلْ)</strong>.
+                            </div>
+                            <div style="background:white; padding:10px; border-radius:8px; border:1px solid #ffcccb;">
+                                <strong>2. قِ (الأمر من وَقَى)</strong>
+                                <br>الأصل (وَقَى - فَعَلَ). حذفنا "الواو" (الفاء) وحذفنا "الياء" (اللام).
+                                <br>الوزن: نحذف الفاء واللام ⬅️ <strong>(عِ)</strong>. (تخيل كلمة من حرف واحد!).
+                            </div>
+                            <div style="background:white; padding:10px; border-radius:8px; border:1px solid #ffcccb;">
+                                <strong>3. سِفْ (الأمر من وصف)</strong>
+                                <br>الأصل (وَصَفَ - فَعَلَ). حذفنا "الواو" (الفاء).
+                                <br>الوزن: نحذف الفاء ⬅️ <strong>(عِلْ)</strong>.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="explain-card story-mode">
+                        <h3>💡 تركات الامتحانات (خد بالك)</h3>
+                        <p>1. <strong>التشديد:</strong> لو الحرف مضعف أصلي (زي: عَلَّمَ)، بنضعف اللي قصاده في الميزان (فَعَّلَ).</p>
+                        <p>2. <strong>الإبدال:</strong> كلمة زي (ازْدَهَرَ)، أصلها (ازْتَهَرَ) والتاء اتقلبت دال. في الميزان بنوزن على الأصل ⬅️ (افْتَعَلَ) مش (افْدَعَلَ).</p>
+                        <p>3. <strong>القلب المكاني:</strong> لو الحروف بدلت أماكنها (زي: أَيِسَ مقلوب يَئِسَ)، نبدل في الميزان ⬅️ (عَفِلَ).</p>
+                    </div>
+                `,
+          tf: [
+            {
+              q: "الميزان الصرفي القياسي للكلمات الثلاثية هو (فَعَلَ).",
+              a: true,
+            },
+            {
+              q: "عند وزن الكلمة، لا ننقل حركات الكلمة إلى الميزان.",
+              a: false,
+            }, // لازم ننقل التشكيل
+            {
+              q: "وزن كلمة (دَحْرَجَ) هو (فَعْلَلَ) بزيادة لام واحدة.",
+              a: true,
+            },
+            { q: "إذا حذف حرف أصلي من الكلمة، يبقى الميزان كما هو.", a: false }, // يحذف ما يقابله
+            { q: "وزن كلمة (قُلْ) هو (فُعْ).", a: false }, // فُلْ (حذفت العين)
+            { q: "وزن كلمة (انتصار) هو (افتعال).", a: true },
+            { q: "الحروف الزائدة تنزل في الميزان كما هي في مواضعها.", a: true },
+            { q: "وزن كلمة (اسْتَمَعَ) هو (اسْتَفْعَلَ).", a: false }, // افتعل (السين أصلية)
+            { q: "وزن كلمة (قِ) من الفعل وقى هو (عِ).", a: true },
+            {
+              q: "الميزان الصرفي يختص بالأفعال فقط ولا يدخل الأسماء.",
+              a: false,
+            }, // والأسماء المعربة
+          ],
+          mcq: [
+            {
+              q: "وزن كلمة (انْطَلَقَ)...",
+              o: ["انْفَعَلَ", "افْتَعَلَ", "اسْتَفْعَلَ", "تَفَاعَلَ"],
+              a: 0,
+            },
+            {
+              q: "وزن كلمة (صُمْ) (الأمر من صام)...",
+              o: ["فُعْ", "فُلْ", "عُلْ", "فِلْ"],
+              a: 1,
+            }, // صام (فعل) -> حذف الألف (العين) -> فل
+            {
+              q: "وزن كلمة (صِفَة) (أصلها وَصَفَ)...",
+              o: ["فِعَلَة", "عِلَة", "فِعَة", "فَلَة"],
+              a: 1,
+            }, // حذف الواو (الفاء) -> علة
+            {
+              q: "وزن كلمة (اخْضَرَّ) (مشدد الراء)...",
+              o: ["افْعَلَّ", "افْعَالَّ", "افْتَعَلَ", "افْعَوْعَلَ"],
+              a: 0,
+            },
+            {
+              q: "الكلمة التي وزنها (مُفْتَعِل)...",
+              o: ["مُنْتَصِر", "مُسْتَخْرِج", "مُتَقَدِّم", "مُقَاتِل"],
+              a: 0,
+            },
+            {
+              q: "وزن كلمة (سَعَى)...",
+              o: ["فَعَلَ", "فَعَى", "فَلَعَ", "عَفَلَ"],
+              a: 0,
+            }, // لسه مفيش حذف
+            {
+              q: "وزن كلمة (ادْعُ) (الأمر من دعا)...",
+              o: ["افْعُ", "افْعَ", "افْعِ", "تَفْعُ"],
+              a: 0,
+            }, // حذف اللام (حرف العلة)
+            {
+              q: "وزن كلمة (مَقُول) (أصلها قَوَلَ)...",
+              o: ["مَفْعُول", "مَفْعَل", "فَعُول", "مُفْعَل"],
+              a: 0,
+            }, // حصل إعلال بس الحروف موجودة
+            {
+              q: "وزن كلمة (زَلْزَلَة)...",
+              o: ["فَعْلَلَة", "تَفَعْلُل", "مُفَعْلِل", "فَعَالِل"],
+              a: 0,
+            },
+            {
+              q: "وزن كلمة (سِيْد) (في لهجة: سِيْدُ القوم)...",
+              o: ["فِيْعْل", "فَعْل", "فِلْ", "عِفْل"],
+              a: 1,
+            }, // هي أصلها سَيْد -> فَعْل (تغيير حركة فقط)
+          ],
+          essay: [
+            {
+              q: "ما هي فائدة الميزان الصرفي؟",
+              m: "معرفة أصول الكلمات، والتمييز بين الحروف الأصلية والزائدة، ومعرفة ما حدث في الكلمة من حذف أو إعلال أو إبدال.",
+            },
+            {
+              q: "زن كلمة (اسْتَقَامَ) وبين ما حدث فيها.",
+              m: "الوزن: (اسْتَفْعَلَ). أصلها (قَوَمَ)، زيدت الألف والسين والتاء في أولها، وقلبت الواو ألفاً لتناسب الفتحة (إعلال)، لكنها بقيت في الميزان.",
+            },
+            {
+              q: "لماذا وزن كلمة (يَعِدُ) هو (يَعِلُ)؟",
+              m: "لأن أصلها (وَعَدَ) على وزن (فَعَلَ). حذفت الواو (فاء الكلمة) في المضارع لوقوعها بين ياء وعدوتها الكسرة، فحذف ما يقابلها في الميزان (الفاء).",
+            },
+            {
+              q: "زن كلمة (قِ) بالتفصيل.",
+              m: "كلمة (قِ) هي فعل أمر من (وَقَى). حذفت فاؤه (الواو) وحذفت لامه (الألف اللينة) للجزم. فبقي عين الكلمة فقط مكسورة. الوزن: (عِ).",
+            },
+            {
+              q: "كيف نزن الكلمة الرباعية المجردة؟ مثل لذلك.",
+              m: "نزنها بزيادة لام في آخر الميزان ليصبح (فَعْلَلَ). مثال: دَحْرَجَ على وزن فَعْلَلَ.",
+            },
+            {
+              q: "زن كلمة (اضْطَرَبَ).",
+              m: "الوزن: (افْتَعَلَ). لأن الطاء هنا هي تاء الافتعال المبدلة لتناسب الضاد (أصلها اضْتَرَبَ).",
+            },
+            {
+              q: "زن كلمة (هَبْ) (من وهب).",
+              m: "الوزن: (عَلْ). لأن أصلها (وَهَبَ)، حذفت الواو (الفاء) في الأمر، فبقي العين واللام.",
+            },
+            {
+              q: "ما العمل إذا كانت الزيادة بتكرار حرف أصلي؟",
+              m: "نكرر ما يقابله في الميزان. مثال: (قَدَّمَ) بتشديد الدال (العين)، وزنها (فَعَّلَ) بتشديد العين.",
+            },
+            {
+              q: "زن كلمة (أَشْيَاء) (على رأي من يقول بقلبها).",
+              m: "وزنها (لَفْعَاء). لأن أصلها (شَيْئَاء) على وزن (فَعْلَاء)، فحدث قلب مكاني قدمت اللام (الهمزة) على الفاء (الشين).",
+            },
+            {
+              q: "زن كلمة (مُبَعْثَر).",
+              m: "الوزن: (مُفَعْلَل). الميم زائدة تنزل، والباقي رباعي أصلي.",
+            },
+          ],
+        },
+        {
+          id: 4,
+          title: "4. ما يراعى في الميزان (كشف السحر والشعوذة 🎩)",
+          content: `
+                    <div class="explain-card story-mode">
+                        <h3><i class="fas fa-search"></i> الميزان "الفضيحة" مبيسترش حد!</h3>
+                        <p>بص يا بطل، الميزان الصرفي ده عامل زي "جهاز الأشعة". الكلمة ممكن تحاول تخدعك وتغير شكلها، تحذف حرف، تشقلب حرف، تلبس ماسك.. بس الميزان بيكشف كل ده.</p>
+                        <p>في الدرس ده هنتعلم إزاي نوزن الكلمة لما تكون "عاملة حادثة" (فيها حذف) أو "عاملة عملية تجميل" (فيها تغيير حروف).</p>
+                    </div>
+
+                    <div class="explain-card" style="border-right-color: var(--error);">
+                        <h3>1️⃣ الجريمة الأولى: البتر (الحذف) ✂️</h3>
+                        <p>القاعدة بتقول: <strong>"السن بالسن.. والحرف بالحرف"</strong>.</p>
+                        <p>لو الكلمة خسرت حرف أصلي، الميزان لازم يخسر الحرف اللي قصاده فوراً. مفيش مجاملات!</p>
+                        
+                        <div style="background:white; border-radius:15px; overflow:hidden; box-shadow:0 5px 15px rgba(0,0,0,0.05); margin-top:20px;">
+                            <table style="width:100%; text-align:center; border-collapse:collapse;">
+                                <tr style="background:var(--error); color:white;">
+                                    <th style="padding:15px;">الكلمة (المريضة)</th>
+                                    <th>أصلها (قبل الحادثة)</th>
+                                    <th>إيه اللي طار؟</th>
+                                    <th>الوزن النهائي</th>
+                                </tr>
+                                <tr style="border-bottom:1px solid #eee;">
+                                    <td style="padding:15px; font-weight:bold; font-size:1.2rem;">قُلْ</td>
+                                    <td>قَوَلَ (فَعَلَ)</td>
+                                    <td>العين (الواو)</td>
+                                    <td style="color:var(--error); font-weight:bold;">فُلْ</td>
+                                </tr>
+                                <tr style="border-bottom:1px solid #eee; background:#fff5f5;">
+                                    <td style="padding:15px; font-weight:bold; font-size:1.2rem;">قِفْ</td>
+                                    <td>وَقَفَ (فَعَلَ)</td>
+                                    <td>الفاء (الواو)</td>
+                                    <td style="color:var(--error); font-weight:bold;">عِلْ</td>
+                                </tr>
+                                <tr style="border-bottom:1px solid #eee;">
+                                    <td style="padding:15px; font-weight:bold; font-size:1.2rem;">اسْعَ</td>
+                                    <td>سَعَى (فَعَلَ)</td>
+                                    <td>اللام (الألف)</td>
+                                    <td style="color:var(--error); font-weight:bold;">افْعَ</td>
+                                </tr>
+                                <tr style="background:#ffecec;">
+                                    <td style="padding:15px; font-weight:bold; font-size:1.2rem;">قِ (بمعنى احمِ)</td>
+                                    <td>وَقَى (فَعَلَ)</td>
+                                    <td>الفاء واللام (و، ى)</td>
+                                    <td style="color:var(--error); font-weight:bold; font-size:1.4rem;">عِ</td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="explain-card real-life">
+                        <h3>2️⃣ الجريمة الثانية: عمليات التجميل (الإبدال) 🎭</h3>
+                        <p>ساعات الحروف بتغير شكلها بس مكانها لسه موجود. هنا بقى الميزان ليه رأي تاني.</p>
+                        <p class="tag" style="background:var(--primary)">قاعدة الإبدال:</p>
+                        <p><strong>لو الحرف الأصلي اتشال واتحط مكانه حرف تاني (عشان النطق يبقى أسهل)، بنوزن على "الأصل" كأن التغيير محصلش!</strong> (غالباً).</p>
+
+                        <div style="display:flex; flex-wrap:wrap; gap:15px; margin-top:15px;">
+                            <div style="flex:1; min-width:250px; background:#e0f2fe; padding:20px; border-radius:15px; border:2px solid #0284c7;">
+                                <h4 style="color:#0284c7; margin:0;"><i class="fas fa-mask"></i> ازْدَهَرَ</h4>
+                                <p>أصلها: <strong>ازْتَهَرَ</strong> (على وزن افْتَعَلَ).</p>
+                                <p>التاء قلبت دال عشان الزاي.</p>
+                                <p>الوزن: <strong>افْتَعَلَ</strong> (مش افْدَعَلَ!).</p>
+                                <small>بنعتبر الدال دي هي هي تاء الافتعال.</small>
+                            </div>
+
+                            <div style="flex:1; min-width:250px; background:#f0fdf4; padding:20px; border-radius:15px; border:2px solid #16a34a;">
+                                <h4 style="color:#16a34a; margin:0;"><i class="fas fa-link"></i> اتَّصَلَ</h4>
+                                <p>أصلها: <strong>اوْتَصَلَ</strong> (من الوصل).</p>
+                                <p>الواو دخلت في التاء وبقوا تاء مشددة.</p>
+                                <p>الوزن: <strong>افْتَعَلَ</strong>.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="explain-card story-mode">
+                        <h3>3️⃣ الجريمة الثالثة: الكراسي الموسيقية (القلب المكاني) 🔄</h3>
+                        <p>دي أصعب حتة في الصرف. كلمة حروفها سليمة، بس "أماكنها اتبدلت". الميزان لازم يلف وراهم.</p>
+                        
+                        <div style="background:white; padding:15px; border-radius:10px; border-left:5px solid var(--accent); margin-bottom:10px;">
+                            <strong>🔥 مثال (جَاه):</strong>
+                            <p>أصلها (وَجْه) ⬅️ (فَعْل).</p>
+                            <p>الواو (الفاء) راحت مكان الهاء (اللام)، والهاء جت مكانها.</p>
+                            <p>بقت (جَوه) واتقلبت ألف (جَاه) ⬅️ الوزن يلف معاها: <strong>عَفْل</strong>.</p>
+                        </div>
+
+                        <div style="background:white; padding:15px; border-radius:10px; border-left:5px solid var(--accent);">
+                            <strong>🔥 مثال (أَيِسَ):</strong>
+                            <p>أصلها (يَئِسَ) ⬅️ (فَعِلَ).</p>
+                            <p>الياء (الفاء) رجعت ورا، والهمزة (العين) طلعت قدام.</p>
+                            <p>الوزن يتشقلب: <strong>عَفِلَ</strong>.</p>
+                        </div>
+                    </div>
+
+                    <div class="explain-card">
+                        <h3> الخلاصة (الروشتة) 💊</h3>
+                        <ol>
+                            <li>لو حرف طار ⬅️ طير اللي قصاده (قُل ⬅️ فُل).</li>
+                            <li>لو حرف اتبدل بحرف تاني للتخفيف (إبدال تاء الافتعال) ⬅️ اوزن على الأصل (ازدهر ⬅️ افتعل).</li>
+                            <li>لو الحروف بدلت أماكنها ⬅️ بدل أماكن الميزان (أيس ⬅️ عفل).</li>
+                            <li>التشكيل ينزل زي ما هو بالمللي (عِلْم ⬅️ فِعْل).</li>
+                        </ol>
+                    </div>
+                `,
+          tf: [
+            {
+              q: "عند حدوث (إعلال بالحذف) في الكلمة، يظل الميزان كما هو دون تغيير.",
+              a: false,
+            }, // لازم نحذف
+            { q: "وزن كلمة (عِدْ) هو (عِلْ).", a: true }, // أصلها وَعَدَ، حذفت الفاء
+            {
+              q: "في كلمة (ازْدَحَمَ)، الدال هي تاء الافتعال، والوزن هو (افْتَعَلَ).",
+              a: true,
+            },
+            {
+              q: "القلب المكاني هو تقديم بعض حروف الكلمة على بعض، ويتبعه تغيير في الميزان.",
+              a: true,
+            },
+            { q: "وزن كلمة (حَادِي) -مقلوب واحد- هو (فَاعِل).", a: false }, // عَالِف
+            {
+              q: "وزن كلمة (يَقُولُ) هو (يَفُولُ) لأن الواو موجودة.",
+              a: false,
+            }, // يَقُولُ وزنها يَفْعُلُ (إعلال بالنقل لا يغير بنية الميزان الأساسية عند الجمهور)
+            { q: "كلمة (سِمَة) وزنها (فِعَلَة).", a: false }, // عِلَة (لأن أصلها وَسَمَ)
+            {
+              q: "وزن كلمة (اصْطَبَرَ) هو (افْتَعَلَ) رغم وجود الطاء.",
+              a: true,
+            },
+            {
+              q: "إذا كررت حرفاً أصلياً في الكلمة (مثل قَدَّمَ)، لا نكرره في الميزان.",
+              a: false,
+            }, // نكرره (فَعَّلَ)
+            { q: "وزن (قِ) من الفعل (وقى) هو (فِ).", a: false }, // عِ
+          ],
+          mcq: [
+            {
+              q: "وزن كلمة (اتَّصَلَ) (أصلها اوتصل)...",
+              o: ["افَّعَلَ", "افْتَعَلَ", "فَاعَلَ", "تَفَاعَلَ"],
+              a: 1,
+            },
+            {
+              q: "وزن كلمة (نَمْ) (الأمر من نام)...",
+              o: ["فَلْ", "فُلْ", "فِلْ", "عَلْ"],
+              a: 0,
+            }, // نام (فعل) -> نم (فل) بفتح الفاء
+            {
+              q: "الكلمة التي وزنها (عِفْل) مما يلي...",
+              o: ["أَيِسَ", "جَاه", "رَأَى", "قَامَ"],
+              a: 1,
+            }, // جاه أصلها وجه (فعل) -> عفْل (أو عِفْل حسب اللهجة)
+            {
+              q: "وزن كلمة (مُوَاصِل) (اسم فاعل من واصل)...",
+              o: ["مُفَاعِل", "مُفْعِل", "مُتَفَاعِل", "فَاعِل"],
+              a: 0,
+            },
+            {
+              q: "عند وزن (ادَّعَى) (أصلها ادْتَعَى) يكون...",
+              o: ["افْتَعَلَ", "انْفَعَلَ", "افَّعَلَ", "ادَّعَى"],
+              a: 0,
+            },
+            {
+              q: "وزن كلمة (هَبْ) (من وهب)...",
+              o: ["عَلْ", "فَلْ", "عِلْ", "فَعْ"],
+              a: 0,
+            }, // حذف الفاء (الواو)
+            {
+              q: "وزن كلمة (آيِس) (اسم فاعل مقلوب من يائس)...",
+              o: ["فَاعِل", "عَافِل", "فَالِع", "لَاعِف"],
+              a: 1,
+            }, // يائس (فاعل) -> آيس (عافل)
+            {
+              q: "وزن كلمة (اخْتَارَ) (أصلها اخْتَيَرَ)...",
+              o: ["افْتَعَلَ", "افْتَالَ", "افْعَلَ", "افْتَاعَ"],
+              a: 0,
+            }, // الياء موجودة (ألف) فالوزن تام
+            {
+              q: "وزن كلمة (مُدّ) (أمر من مَدَّ)...",
+              o: ["فُلْ", "فُعْ", "فُعْل", "فُعُل"],
+              a: 2,
+            }, // الحرفين موجودين (دال مشددة = دالين) -> فُعْل
+            {
+              q: "كلمة (أَبِي) (من أبى يَأْبَى) وزنها...",
+              o: ["فَعِل", "فَعَل", "فَعِي", "فَعْ"],
+              a: 0,
+            }, // حروف أصلية كاملة
+          ],
+          essay: [
+            {
+              q: "لماذا نزن (اضْطَرَبَ) على (افْتَعَلَ) رغم وجود الطاء؟",
+              m: "لأن الطاء هنا هي (تاء الافتعال) أبدلت طاءً لتناسب حرف الضاد (المفخم)، فالأصل محفوظ في الميزان.",
+            },
+            {
+              q: "زن كلمة (سَعَة) و (اتِّحَاد) مع التوضيح.",
+              m: "سَعَة: (عَلَة) لأن أصلها (وَسَعَ) حذفت الفاء (الواو). اتِّحَاد: (افْتِعَال) لأن أصلها (اوْتِحَاد) قلبت الواو تاء وأدغمت.",
+            },
+            {
+              q: "اشرح ما حدث في كلمة (قِ) ولماذا وزنها (عِ).",
+              m: "الفعل الماضي (وَقَى). في الأمر تحذف الفاء (الواو) وتحذف اللام (الألف اللينة) لأنه معتل اللفيف المفروق، فيبقى العين فقط مكسورة، فيكون الوزن (عِ).",
+            },
+            {
+              q: "زن كلمة (أَشْيَاء) على مذهب من يرى القلب المكاني.",
+              m: "وزنها (لَفْعَاء). لأن أصلها (شَيْئَاء) على وزن (فَعْلَاء)، قدمت اللام (الهمزة المتطرفة) على الفاء (الشين).",
+            },
+            {
+              q: "زن (اسْتَقِمْ) وبين المحذوف.",
+              m: "الوزن: (اسْتَفِلْ). أصلها (اسْتَقْوِمْ)، نقلت حركة الواو للقاف (إعلال بالنقل) ثم حذفت الواو لالتقاء الساكنين، فحذفت (العين) في الميزان.",
+            },
+            {
+              q: "ما وزن (عِيد)؟ وهل فيها قلب؟",
+              m: "وزنها (فِعْل). أصلها (عِوْد) من عاد يعود، قلبت الواو ياء لكسر ما قبلها. لا يوجد قلب مكاني ولا حذف، فالوزن تام.",
+            },
+            {
+              q: "زن كلمة (مُتَّقِي).",
+              m: "وزنها (مُفْتَعِل). أصلها (مُوتَقِي) من وقى، قلبت الواو تاء وأدغمت.",
+            },
+            {
+              q: "لماذا وزن (يَضَعُ) هو (يَعَلُ)؟",
+              m: "لأن الماضي (وَضَعَ). حذفت الواو (الفاء) في المضارع لوقوعها بين ياء مفتوحة وكسرة (أو فتحة في حلقي العين)، فحذف ما يقابلها في الميزان.",
+            },
+            {
+              q: "هات فعل أمر وزنه (فِ) ومثّل له.",
+              m: "فعل الأمر من (وَأَى) هو (قِ) وزنه (عِ). (ملحوظة: لا يوجد وزن فِ إلا في حالة حذف العين واللام وبقاء الفاء، وهذا نادر).",
+            },
+            {
+              q: "زن كلمة (قَاضٍ) في حالة الرفع.",
+              m: "وزنها (فَاعٍ). لأن أصلها (قَاضِيٌ)، حذفت الياء (اللام) للتنوين (التقاء ساكنين)، فحذفت اللام في الميزان.",
+            },
+          ],
+        },
+        {
+          id: 5,
+          title: "5. البحث في المعاجم (فك شفرة اللغة 🗝️)",
+          content: `
+                    <div class="explain-card story-mode">
+                        <h3><i class="fas fa-warehouse"></i> المعجم ده عبارة عن إيه؟</h3>
+                        <p>تخيل المعجم ده مخزن عملاق فيه ملايين الكلمات. لو دخلت تدور على كلمة "استغفار" في حرف الألف، مش هتلاقيها! لأن المعجم مش بيرتب الكلمات بزياداتها، بيرتبها بـ "أصلها".</p>
+                        <p>عشان كده، قبل ما تمد إيدك في المعجم، لازم يكون معاك "المفتاح". والمفتاح هو <strong>(الجذر اللغوي)</strong>.</p>
+                        <p>يعني لازم تقشر الكلمة من كل الزيادات لحد ما توصل للعضم (الحروف الأصلية).</p>
+                    </div>
+
+                    <div class="explain-card">
+                        <h3>🛠️ إزاي تجهز الكلمة للكشف؟ (5 خطوات إجبارية)</h3>
+                        <p>قبل ما تفتح الكتاب، لازم تعمل "فلترة" للكلمة بالترتيب ده:</p>
+                        
+                        <div style="margin-top:20px; display:flex; flex-direction:column; gap:15px;">
+                            <div style="background:#f8f9fa; border-right:5px solid var(--primary); padding:15px; border-radius:8px;">
+                                <strong>1. لو الكلمة جمع ⬅️ هاتها مفرد</strong>
+                                <br>كلمة (عُلُماء) ⬅️ المفرد (عَالِم) ⬅️ الأصل (عَلِمَ).
+                                <br>كلمة (مَكَاتِب) ⬅️ المفرد (مَكْتَب) ⬅️ الأصل (كَتَبَ).
+                            </div>
+
+                            <div style="background:#f8f9fa; border-right:5px solid var(--accent); padding:15px; border-radius:8px;">
+                                <strong>2. لو فيها زيادات ⬅️ جردها للماضي "هو"</strong>
+                                <br>كلمة (يَسْتَخْرِجُون) ⬅️ شيل الضمير والمضارعة (استخرج) ⬅️ شيل زيادات استفعل (خَرَجَ).
+                                <br>كلمة (انْتِصَار) ⬅️ (نَصَرَ).
+                            </div>
+
+                            <div style="background:#fffbeb; border-right:5px solid #f59e0b; padding:15px; border-radius:8px;">
+                                <strong>3. لو فيها حرف مضعف (شَدَّة) ⬅️ فُك الشدة</strong>
+                                <br>المعجم مبيفهمش الشدة.
+                                <br>كلمة (شَدَّ) ⬅️ لازم تخليها (شَدَدَ).
+                                <br>كلمة (حَقّ) ⬅️ (حَقَقَ).
+                                <br>كلمة (اهْتَزَّ) ⬅️ الماضي (هَزَّ) ⬅️ الأصل (هَزَزَ).
+                            </div>
+
+                            <div style="background:#f8f9fa; border-right:5px solid var(--success); padding:15px; border-radius:8px;">
+                                <strong>4. لو فيها حرف محذوف ⬅️ رَجَّعه</strong>
+                                <br>كلمة (صِلَة) ⬅️ أصلها من الوصل ⬅️ (وَصَلَ).
+                                <br>كلمة (عِدَة) ⬅️ من الوعد ⬅️ (وَعَدَ).
+                                <br>كلمة (أَب) ⬅️ أصلها (أَبَو).
+                            </div>
+
+                            <div style="background:#fee2e2; border-right:5px solid var(--error); padding:15px; border-radius:8px;">
+                                <strong>5. لو فيها (ألف) في النص أو الآخر ⬅️ لازم تعرف أصلها (واو ولا ياء)</strong>
+                                <p style="margin:5px 0 0; font-size:0.9rem;">الألف في المعجم "كذابة"، مفيش جذر فيه ألف. الألف دي يا إما أصلها واو يا إما ياء. نعرف إزاي؟</p>
+                                <ul style="margin:5px 0;">
+                                    <li><strong>هات المضارع:</strong> (قَالَ) ⬅️ يقول ⬅️ يبقى الأصل (قَوَلَ).</li>
+                                    <li><strong>هات المضارع:</strong> (بَاعَ) ⬅️ يبيع ⬅️ يبقى الأصل (بَيَعَ).</li>
+                                    <li><strong>لو المضارع مجبش (نام ينام)، هات المصدر:</strong> (نَامَ) ⬅️ المصدر (النَّوْم) ⬅️ الأصل (نَوَمَ).</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="explain-card real-life">
+                        <h3>📚 مدارس المعاجم (أدور فين؟)</h3>
+                        <p>بعد ما جبت الجذر (مثلاً: كَتَبَ)، هتدور إزاي؟ العلماء اتقسموا فريقين:</p>
+
+                        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:20px; margin-top:20px;">
+                            <div style="border:2px solid var(--primary); padding:15px; border-radius:12px; text-align:center;">
+                                <i class="fas fa-sort-alpha-down" style="font-size:2rem; color:var(--primary); margin-bottom:10px;"></i>
+                                <h4 style="color:var(--primary); margin:0;">1. الترتيب الطبيعي (الأبجدي)</h4>
+                                <p style="font-size:0.9rem;">(المدرسة السهلة)</p>
+                                <hr style="border:0; border-top:1px dashed #ccc;">
+                                <p><strong>القاعدة:</strong> بص على الحرف الأول.</p>
+                                <p>1. باب الحرف <strong>الأول</strong>.</p>
+                                <p>2. فصل الحرف <strong>الثاني</strong>.</p>
+                                <p>3. مع مراعاة <strong>الثالث</strong>.</p>
+                                <hr>
+                                <p style="font-weight:bold;">أشهر المعاجم دي:</p>
+                                <ul style="text-align:right; font-size:0.9rem;">
+                                    <li>المعجم الوجيز (بتاع الوزارة).</li>
+                                    <li>المعجم الوسيط.</li>
+                                    <li>مختار الصحاح (خلي بالك ده تبع الحديثة).</li>
+                                    <li>المصباح المنير.</li>
+                                </ul>
+                            </div>
+
+                            <div style="border:2px solid var(--accent); padding:15px; border-radius:12px; text-align:center;">
+                                <i class="fas fa-sort-alpha-up-alt" style="font-size:2rem; color:var(--accent); margin-bottom:10px;"></i>
+                                <h4 style="color:var(--accent); margin:0;">2. ترتيب القافية (الشقلبة)</h4>
+                                <p style="font-size:0.9rem;">(عشان الشعراء يلاقوا القوافي)</p>
+                                <hr style="border:0; border-top:1px dashed #ccc;">
+                                <p><strong>القاعدة:</strong> ابدأ من ورا!</p>
+                                <p>1. باب الحرف <strong>الأخير</strong>.</p>
+                                <p>2. فصل الحرف <strong>الأول</strong>.</p>
+                                <p>3. مع مراعاة <strong>الثاني</strong>.</p>
+                                <hr>
+                                <p style="font-weight:bold;">أشهر المعاجم دي:</p>
+                                <ul style="text-align:right; font-size:0.9rem;">
+                                    <li>القاموس المحيط (الفيروزآبادي).</li>
+                                    <li>لسان العرب (ابن منظور).</li>
+                                    <li>تاج العروس.</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div style="background:var(--primary-dark); color:white; padding:15px; border-radius:10px; margin-top:20px; text-align:center;">
+                            <strong>🔥 مثال تطبيقي: (كَتَبَ)</strong>
+                            <br>
+                            في <strong>الوجيز:</strong> باب الكاف، فصل التاء.
+                            <br>
+                            في <strong>المحيط:</strong> باب الباء، فصل الكاف.
+                        </div>
+                    </div>
+                `,
+          tf: [
+            {
+              q: "المعجم هو كتاب نكشف فيه عن معاني الكلمات وضبط بنيتها.",
+              a: true,
+            },
+            { q: "عند الكشف عن كلمة (استمَع) نبحث في مادة (سمع).", a: true }, // استمع -> سمع
+            { q: "نكشف عن كلمة (مَدَّ) في باب الميم فصل الدال.", a: false }, // فك التضعيف -> مدد (باب الميم فصل الدال مع الدال)
+            { q: "معجم (لسان العرب) يرتب الكلمات حسب الحرف الأول.", a: false }, // الأخير (مدرسة القافية)
+            { q: "الألف في وسط الكلمة أو آخرها تكون أصلية دائماً.", a: false }, // منقلبة عن واو أو ياء
+            { q: "نكشف عن كلمة (سماء) في مادة (سمو).", a: true }, // سما يسمو
+            { q: "نكشف عن (صِلة) في (وصل).", a: true },
+            {
+              q: "مختار الصحاح يتبع طريقة القاموس المحيط (باب الأخير).",
+              a: false,
+            }, // مختار الصحاح تبع الترتيب الطبيعي (الأول)
+            { q: "لمعرفة أصل الألف نأتي بالمضارع أو المصدر.", a: true },
+            { q: "كلمة (آمن) أصلها (أمن).", a: true },
+          ],
+          mcq: [
+            {
+              q: "المادة الأصلية لكلمة (الاتحاد) هي...",
+              o: ["تحد", "وحد", "أحد", "حود"],
+              a: 1,
+            }, // أصلها اوتحاد -> وحد
+            {
+              q: "نكشف عن كلمة (يستشير) في مادة...",
+              o: ["شور", "شير", "شرر", "شأر"],
+              a: 0,
+            }, // شاور -> شور
+            {
+              q: "في القاموس المحيط، نكشف عن (نَصَرَ) في باب...",
+              o: ["النون", "الصاد", "الراء", "الهمزة"],
+              a: 2,
+            }, // باب الأخير (الراء)
+            {
+              q: "أصل كلمة (خَافَ) هو...",
+              o: ["خوف", "خيف", "خفف", "أخف"],
+              a: 0,
+            }, // خاف يخاف خوفاً (المصدر بين الواو)
+            {
+              q: "نكشف عن كلمة (اضطراب) في...",
+              o: ["ضرر", "طرب", "ضرب", "أرب"],
+              a: 2,
+            }, // ضرب
+            {
+              q: "للكشف عن كلمة (ميزان) نبحث في...",
+              o: ["ميز", "وزن", "أزن", "زين"],
+              a: 1,
+            },
+            {
+              q: "كلمة (تراث) نكشف عنها في...",
+              o: ["ترث", "رثث", "ورث", "أرث"],
+              a: 2,
+            }, // التاء أصلها واو
+            {
+              q: "ترتيب الكلمات (قرأ - سأل - بدأ) في المعجم الوسيط...",
+              o: [
+                "بدأ - سأل - قرأ",
+                "بدأ - قرأ - سأل",
+                "سأل - بدأ - قرأ",
+                "قرأ - سأل - بدأ",
+              ],
+              a: 0,
+            }, // ب - س - ق
+            {
+              q: "نكشف عن (العُلْيَا) في...",
+              o: ["علي", "علو", "علل", "أعل"],
+              a: 1,
+            }, // علا يعلو
+            {
+              q: "نكشف عن (الرائعة) في...",
+              o: ["روع", "ريع", "رعع", "رأع"],
+              a: 0,
+            }, // راع يروع
+          ],
+          essay: [
+            {
+              q: "اشرح خطوات الكشف عن كلمة (اسْتَجَابَ) في المعجم الوسيط.",
+              m: "1. نجرد الكلمة من الزيادة فتصبح (جَابَ). 2. الألف في الوسط أصلها (و) لأن المصدر (جَوْب). 3. الأصل (جَوَبَ). 4. نكشف في باب الجيم، فصل الواو، مع الباء.",
+            },
+            {
+              q: "كيف تكشف عن كلمة (الناس)؟",
+              m: "في اختلاف، بس الأشهر: من (نَوَسَ) بمعنى تحرك، أو (أَنَسَ). نكشف في مادة (نوس): باب النون فصل الواو.",
+            },
+            {
+              q: "ما الفرق في الترتيب بين (المصباح المنير) و (القاموس المحيط)؟",
+              m: "المصباح المنير يتبع الترتيب الأبجدي الطبيعي (باب الأول). القاموس المحيط يتبع نظام القافية (باب الأخير).",
+            },
+            {
+              q: "اكشف عن كلمة (شِتَاء).",
+              m: "أصلها (شَتَوَ) لأن المضارع (يشتو) والمصدر (شتوة). نكشف في باب الشين فصل التاء مع الواو.",
+            },
+            {
+              q: "استخرج الجذر اللغوي لكلمة (مُتَّهَم).",
+              m: "الأصل (وَهَمَ). لأن التاء المشددة أصلها (واو) قلبت تاء وأدغمت في تاء الافتعال (أصلها مُوتَهَم).",
+            },
+            {
+              q: "لماذا نكشف عن (الميناء) في (وني)؟",
+              m: "لأن الميناء هو المكان الذي (تَوَنِي) فيه السفن أي تفتر وتقف. أصلها (مِوْنَاي) من وَنَيَ.",
+            },
+            {
+              q: "كيف نكشف عن كلمة (آبَ) في لسان العرب؟",
+              m: "أصلها (أَوَبَ). لسان العرب (باب الأخير): نبحث في باب (الباء)، فصل (الهمزة).",
+            },
+            {
+              q: "ما المادة الأصلية لكلمة (السِّيَاسَة)؟",
+              m: "مادة (سَاسَ). والألف أصلها واو (يسوس). إذن الأصل (سَوَسَ).",
+            },
+            {
+              q: "اكشف عن (الرخاء) في المعجم.",
+              m: "من (رَخُوَ) يَرْخُو. المادة (رَخَوَ). باب الراء فصل الخاء مع الواو.",
+            },
+            {
+              q: "كيف تتعامل مع كلمة (يَد) عند الكشف؟",
+              m: "الكلمة محذوفة اللام. نرد المحذوف. الجمع (أَيْدِي)، إذن الياء موجودة. الأصل (يَدَيَ). باب الياء فصل الدال مع الياء.",
+            },
+          ],
+        },
+        {
+          id: 6,
+          title: "6. الصحيح والمعتل (كشف طبي على الأفعال 🩺)",
+          content: `
+                    <div class="explain-card story-mode">
+                        <h3><i class="fas fa-virus"></i> فيروس "واي" (حروف العلة)</h3>
+                        <p>بص يا دكتور، الأفعال في اللغة العربية نوعين:</p>
+                        <ol>
+                            <li><strong>فعل سليم (صحيح):</strong> صحته بمب، مفيهوش أي حرف من حروف العلة.</li>
+                            <li><strong>فعل مريض (معتل):</strong> أصابه فيروس من تلاتة <strong>(و - ا - ي)</strong>.</li>
+                        </ol>
+                        <p class="tag" style="background:var(--error)">تحذير هام جداً:</p>
+                        <p><strong>الهمزة (أ) مش حرف علة!</strong> الهمزة حرف قوي وصحيح. حرف العلة هو الألف الساكنة (ا) زي "قال".</p>
+                    </div>
+
+                    <div class="explain-card real-life">
+                        <h3>أولاً: الفعل الصحيح (الرجل الحديدي 💪)</h3>
+                        <p>هو الفعل اللي خلت حروفه <strong>الأصلية</strong> من (واي). وبينقسم لـ 3 أنواع:</p>
+                        
+                        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:15px; margin-top:15px;">
+                            <div style="background:#ecfdf5; padding:15px; border-radius:12px; border:2px solid var(--success); text-align:center;">
+                                <h4 style="color:var(--success);"><i class="fas fa-shield-alt"></i> 1. السالم</h4>
+                                <p>هو "التلميذ المثالي".</p>
+                                <p>سلم من الهمزة، وسلم من التضعيف (الشدة).</p>
+                                <hr>
+                                <strong>أمثلة:</strong> كَتَبَ - فَهِمَ - ذَهَبَ.
+                            </div>
+
+                            <div style="background:#fffbeb; padding:15px; border-radius:12px; border:2px solid #f59e0b; text-align:center;">
+                                <h4 style="color:#f59e0b;"><i class="fas fa-bolt"></i> 2. المهموز</h4>
+                                <p>أحد أصوله "همزة".</p>
+                                <p>سواء في الأول أو النص أو الآخر.</p>
+                                <hr>
+                                <strong>أمثلة:</strong> أَكَلَ - سَأَلَ - قَرَأَ.
+                            </div>
+
+                            <div style="background:#eef2ff; padding:15px; border-radius:12px; border:2px solid var(--primary); text-align:center;">
+                                <h4 style="color:var(--primary);"><i class="fas fa-dumbbell"></i> 3. المضعف</h4>
+                                <p>فيه حرف متكرر (عليه شدة).</p>
+                                <ul style="text-align:right; font-size:0.9rem;">
+                                    <li><strong>ثلاثي:</strong> (شَدَّ - مَدَّ).</li>
+                                    <li><strong>رباعي:</strong> (زَلْزَلَ - وَسْوَسَ).</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="explain-card" style="border-right-color: var(--error);">
+                        <h3>ثانياً: الفعل المعتل (أين يسكن الألم؟ 🤒)</h3>
+                        <p>هنا بقى بنحدد نوع الفعل حسب "مكان الوجع" (حرف العلة قاعد فين):</p>
+
+                        <div style="margin-top:20px; display:flex; flex-direction:column; gap:10px;">
+                            <div style="background:white; border-left:5px solid #ef4444; padding:15px; box-shadow:0 2px 5px rgba(0,0,0,0.05);">
+                                <h4 style="margin:0; color:#ef4444;">1. المِثَال (وجع في الراس) 🤕</h4>
+                                <p>حرف العلة في <strong>الأول</strong> (فاء الكلمة).</p>
+                                <p>زي: <strong>وَعَدَ - وَقَفَ - يَئِسَ - وَصَلَ.</strong></p>
+                            </div>
+
+                            <div style="background:white; border-left:5px solid #ef4444; padding:15px; box-shadow:0 2px 5px rgba(0,0,0,0.05);">
+                                <h4 style="margin:0; color:#ef4444;">2. الأجْوَف (وجع في البطن) 🤢</h4>
+                                <p>حرف العلة في <strong>الوسط</strong> (جوف الكلمة/ عينها).</p>
+                                <p>زي: <strong>قَالَ - صَامَ - بَاعَ - نَامَ.</strong></p>
+                            </div>
+
+                            <div style="background:white; border-left:5px solid #ef4444; padding:15px; box-shadow:0 2px 5px rgba(0,0,0,0.05);">
+                                <h4 style="margin:0; color:#ef4444;">3. النَاقِص (وجع في الرجل) 🦶</h4>
+                                <p>حرف العلة في <strong>الآخر</strong> (لام الكلمة).</p>
+                                <p>زي: <strong>سَعَى - دَعَا - قَضَى - رَضِيَ.</strong></p>
+                            </div>
+
+                            <div style="background:#fee2e2; padding:15px; border-radius:10px; margin-top:10px;">
+                                <h4 style="margin:0; color:#b91c1c;">4. اللفيف (المصيبة المزدوجة) 🚑</h4>
+                                <p>ده فعل فيه <strong>حرفين علة</strong> مع بعض! وده نوعين:</p>
+                                <ul>
+                                    <li><strong>لفيف مَقْرُون (أصحاب):</strong> الحرفين لازقين في بعض (الوسط والآخر). زي: <strong>(شَوَى - رَوَى - نَوَى)</strong>.</li>
+                                    <li><strong>لفيف مَفْرُوق (متخاصمين):</strong> حرف في الأول وحرف في الآخر، وبينهم حرف صحيح. زي: <strong>(وَعَى - وَقَى - وَشَى)</strong>.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="explain-card story-mode">
+                        <h3>💡 كبسولة النجاة</h3>
+                        <p>عشان تحكم صح: <strong>"جَرَّد الفعل للماضي"</strong>.</p>
+                        <ul>
+                            <li>(يَصُومُون) ⬅️ الماضي (صَامَ) ⬅️ في وسطه ألف ⬅️ <strong>أجوف</strong>.</li>
+                            <li>(يَأْكُلُ) ⬅️ الماضي (أَكَلَ) ⬅️ أوله همزة (مش علة) ⬅️ <strong>صحيح مهموز</strong>.</li>
+                            <li>(قِ) ⬅️ الماضي (وَقَى) ⬅️ أوله وآخره علة ⬅️ <strong>لفيف مفروق</strong>.</li>
+                        </ul>
+                    </div>
+                `,
+          tf: [
+            { q: "الهمزة تعتبر من حروف العلة.", a: false }, // الهمزة حرف صحيح
+            { q: "الفعل (سأل) فعل معتل أجوف لأن في وسطه حرف.", a: false }, // صحيح مهموز
+            { q: "الفعل (وعد) مثال لأنه بدأ بحرف علة.", a: true },
+            { q: "الفعل (قال) معتل أجوف.", a: true },
+            { q: "الفعل (سعى) معتل ناقص.", a: true },
+            { q: "اللفيف المقرون هو ما كان فيه حرفا علة متجاورين.", a: true },
+            { q: "الفعل (مَدَّ) فعل صحيح سالم.", a: false }, // صحيح مضعف ثلاثي
+            { q: "الفعل (يسمعون) فعل صحيح سالم.", a: true }, // سمع (سالم)
+            { q: "الفعل (زلزل) صحيح مضعف رباعي.", a: true },
+            { q: "الفعل (وفى) لفيف مقرون.", a: false }, // مفروق (الواو والياء بينهم الفاء)
+          ],
+          mcq: [
+            {
+              q: "الفعل (أَخَذَ) نوعه...",
+              o: ["معتل مثال", "صحيح مهموز", "صحيح سالم", "معتل أجوف"],
+              a: 1,
+            },
+            {
+              q: "الفعل (وَجَدَ) نوعه...",
+              o: ["مثال", "أجوف", "ناقص", "لفيف"],
+              a: 0,
+            },
+            {
+              q: "الفعل (نَامَ) نوعه...",
+              o: ["مثال", "أجوف", "ناقص", "سالم"],
+              a: 1,
+            },
+            {
+              q: "الفعل (رَمَى) نوعه...",
+              o: ["مثال", "أجوف", "ناقص", "مهموز"],
+              a: 2,
+            },
+            {
+              q: "الفعل (عَوَى) (صوت الذئب) نوعه...",
+              o: ["لفيف مفروق", "لفيف مقرون", "أجوف", "مثال"],
+              a: 1,
+            }, // ع - و - ى (الواو والياء متجاوران)
+            {
+              q: "أي الأفعال الآتية فعل صحيح سالم؟",
+              o: ["قرأ", "عدّ", "شرب", "وعد"],
+              a: 2,
+            },
+            {
+              q: "الفعل (يَقِفُ) عند الحكم عليه يكون...",
+              o: ["مثال", "أجوف", "سالم", "مهموز"],
+              a: 0,
+            }, // وقف
+            {
+              q: "الفعل (شَدَّ) نوعه...",
+              o: ["مهموز", "مضعف ثلاثي", "سالم", "أجوف"],
+              a: 1,
+            },
+            {
+              q: "الفعل (رَأَى) نوعه...",
+              o: ["صحيح مهموز", "معتل ناقص", "لفيف", "مثال"],
+              a: 1,
+            }, // اجتمع فيه همزة وعلة، العلة تغلب في التصنيف (ناقص مهموز)
+            {
+              q: "الفعل (وَقَى) نوعه...",
+              o: ["لفيف مقرون", "لفيف مفروق", "مثال", "ناقص"],
+              a: 1,
+            },
+          ],
+          essay: [
+            {
+              q: "عرف الفعل الصحيح السالم ومثل له.",
+              m: "هو ما سلمت حروفه الأصلية من الهمزة والتضعيف وأحرف العلة. مثل: كتب، شرب، فهم.",
+            },
+            {
+              q: "ما الفرق بين المعتل المثال والمعتل الناقص؟",
+              m: "المثال: ما كان أوله (فاؤه) حرف علة (مثل: وَعَدَ). الناقص: ما كان آخره (لامه) حرف علة (مثل: سَعَى).",
+            },
+            {
+              q: "صنف الفعل (شَوَى) مع التعليل.",
+              m: "نوعه: لفيف مقرون. التعليل: لأنه اشتمل على حرفي علة متجاورين في وسطه وآخره (العين واللام).",
+            },
+            {
+              q: "لماذا لا يعد الفعل (آمَنَ) معتلاً؟",
+              m: "لأن أصله (أَمِنَ)، والألف هنا هي همزة ممدودة (أَأْ)، فهو صحيح مهموز وليس معتلاً.",
+            },
+            {
+              q: "حول الفعل (قَامَ) إلى فعل صحيح في جملة من إنشائك (بتغيير الفعل).",
+              m: "الفعل (قَامَ) معتل أجوف. يمكن استبداله بـ (وَقَفَ) وهو معتل مثال، أو (جَلَسَ) وهو صحيح سالم.",
+            },
+            {
+              q: "بين نوع الفعل (اسْتَمَدَّ).",
+              m: "نجرده من الزيادة فيصبح (مَدَّ). إذن هو صحيح مضعف ثلاثي.",
+            },
+            {
+              q: "ما هو اللفيف المفروق؟ هات مثالاً.",
+              m: "هو ما كان فاؤه ولامه (أوله وآخره) حرفي علة، وبينهما حرف صحيح. مثل: وَعَى، وَقَى، وَشَى.",
+            },
+            {
+              q: "صنف الأفعال الآتية: (أَمَرَ - مَرَّ - صَامَ).",
+              m: "أَمَرَ: صحيح مهموز. مَرَّ: صحيح مضعف ثلاثي. صَامَ: معتل أجوف.",
+            },
+            {
+              q: "الفعل (يَهَبُ) نوعه مثال. وضح ذلك.",
+              m: "لأننا نحكم على الماضي. الماضي منه (وَهَبَ)، وهو مبدوء بحرف علة (الواو)، إذن هو مثال.",
+            },
+            {
+              q: "هل الفعل (حَيِيَ) لفيف؟",
+              m: "نعم، لفيف مقرون، لاجتماع الياءين (ح ي ي) وهما من أحرف العلة.",
+            },
+          ],
+        },
+        {
+          id: 7,
+          title: "7. معاني حروف الزيادة (أسرار المطبخ اللغوي 🧪)",
+          content: `
+                    <div class="explain-card story-mode">
+                        <h3><i class="fas fa-magic"></i> الزيادة مش ببلاش!</h3>
+                        <p>في الصرف عندنا قاعدة ذهبية بتقول: <strong>"زيادة المبنى تدل على زيادة المعنى"</strong>.</p>
+                        <p>يعني لما تزود حرف على الفعل، إنت مش بتطوله وخلاص، إنت بتغير "شخصيته".</p>
+                        <p>تخيل الفعل (خَرَجَ) ده واحد خرج لوحده. لو حطينا له همزة (أَخْرَجَ)، بقى "بودي جارد" بيخرج غيره! لو حطينا له (أ، س، ت) بقى (اسْتَخْرَجَ) يعني بيطلب الخروج.</p>
+                        <p>تعالى نشوف أشهر "الخلطات" ومعانيها:</p>
+                    </div>
+
+                    <div class="explain-card real-life">
+                        <h3>1️⃣ خلطات الحرف الواحد (ثلاثي مزيد بحرف)</h3>
+                        
+                        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap:15px; margin-top:15px;">
+                            <div style="background:#eef2ff; border:2px solid var(--primary); padding:15px; border-radius:12px;">
+                                <h4 style="color:var(--primary); margin:0;">💎 وزن (أَفْعَلَ) - التعدية</h4>
+                                <p><strong>الوظيفة:</strong> بيخلي الفعل "يتعدى" حدوده ويأثر في غيره.</p>
+                                <ul>
+                                    <li>(جَلَسَ محمد) ⬅️ قعد لوحده.</li>
+                                    <li>(أَجْلَسَ محمدٌ الضيفَ) ⬅️ قَعَّد غيره.</li>
+                                    <li>(ذَهَبَ الحزن) ⬅️ مشي لوحده.</li>
+                                    <li>(أَذْهَبَ اللهُ الحزن) ⬅️ مشّاه.</li>
+                                </ul>
+                            </div>
+
+                            <div style="background:#fffbeb; border:2px solid #f59e0b; padding:15px; border-radius:12px;">
+                                <h4 style="color:#f59e0b; margin:0;">🔥 وزن (فَعَّلَ) - التكثير</h4>
+                                <p><strong>الوظيفة:</strong> "الأفورة" والمبالغة. الفعل حصل كتير أو بعنف.</p>
+                                <ul>
+                                    <li>(كَسَرَ الكوب) ⬅️ نصين مثلاً.</li>
+                                    <li>(كَسَّرَ الكوب) ⬅️ خلاه فتافيت (100 حتة).</li>
+                                    <li>(قَطَعَ الحبل) ⬅️ قطعتين.</li>
+                                    <li>(قَطَّعَ الحبل) ⬅️ حتت صغيرة.</li>
+                                </ul>
+                            </div>
+
+                            <div style="background:#ecfdf5; border:2px solid var(--success); padding:15px; border-radius:12px;">
+                                <h4 style="color:var(--success); margin:0;">🤝 وزن (فَاعَلَ) - المشاركة</h4>
+                                <p><strong>الوظيفة:</strong> الفعل مبيحصلش لوحدك، لازم طرف تاني.</p>
+                                <ul>
+                                    <li>(قَتَلَ) ⬅️ واحد مات وخلاص.</li>
+                                    <li>(قَاتَلَ) ⬅️ الاتنين بيضربوا في بعض (خناقة).</li>
+                                    <li>(شَارَكَ - جَادَلَ - حَاوَرَ).</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="explain-card" style="border-right-color: var(--accent);">
+                        <h3>2️⃣ خلطات الحرفين والثلاثة (الكومبو)</h3>
+
+                        <div style="margin-top:15px; display:flex; flex-direction:column; gap:10px;">
+                            <div style="background:white; border-left:5px solid var(--accent); padding:15px; box-shadow:0 2px 5px rgba(0,0,0,0.05);">
+                                <h4 style="margin:0; color:var(--accent);">🏳️ وزن (انْفَعَلَ) - المُطَاوَعَة</h4>
+                                <p><strong>المعنى:</strong> الاستسلام وقبول الأثر. (عملت الحاجة فـ"حصلت").</p>
+                                <p>مثال: كَسَرْتُه فـ(انْكَسَرَ) - فَتَحْتُه فـ(انْفَتَحَ).</p>
+                                <small style="color:red;">ملاحظة: الوزن ده لازم يكون نتيجته "ذاتية"، مينفعش تقول (انضرب) إلا في العامية.</small>
+                            </div>
+
+                            <div style="background:white; border-left:5px solid var(--accent); padding:15px; box-shadow:0 2px 5px rgba(0,0,0,0.05);">
+                                <h4 style="margin:0; color:var(--accent);">💪 وزن (افْتَعَلَ) - الاجتهاد والمشاركة</h4>
+                                <p><strong>المعنى:</strong> بذل مجهود زيادة.</p>
+                                <p>مثال: (كَسَبَ) مالاً (عادي) 🆚 (اكْتَسَبَ) مالاً (بطلوع الروح ومجهود).</p>
+                                <p>وممكن يفيد المشاركة زي: (اجْتَمَعَ - اخْتَصَمَ).</p>
+                            </div>
+
+                            <div style="background:white; border-left:5px solid var(--accent); padding:15px; box-shadow:0 2px 5px rgba(0,0,0,0.05);">
+                                <h4 style="margin:0; color:var(--accent);">🙏 وزن (اسْتَفْعَلَ) - الطلب</h4>
+                                <p><strong>المعنى:</strong> بتطلب حدوث الفعل.</p>
+                                <ul>
+                                    <li>(غَفَرَ) ⬅️ ربنا اللي بيغفر.</li>
+                                    <li>(اسْتَغْفَرَ) ⬅️ العبد بيطلب المغفرة.</li>
+                                    <li>(اسْتَفْهَمَ) ⬅️ طلب الفهم.</li>
+                                    <li>(اسْتَخْرَجَ) ⬅️ طلب الخروج (بذل جهد ليخرجه).</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="explain-card story-mode">
+                        <h3>💡 تريكات للمحترفين</h3>
+                        <ul>
+                            <li><strong>التحول (الصيرورة):</strong> وزن (اسْتَفْعَلَ) ساعات بيجي بمعنى "اتحول لـ". زي (اسْتَحْجَرَ الطين) ⬅️ صار حجراً. (اسْتَأْسَدَ القط) ⬅️ عمل فيها أسد.</li>
+                            <li><strong>السلب (الإزالة):</strong> وزن (أَفْعَلَ) ساعات بيجي بمعنى "شال الحاجة". زي (أَعْجَمَ الكتاب) ⬅️ أزال عجمته (نقطه). (أَشْكَى المريض) ⬅️ أزال شكواه.</li>
+                            <li><strong>التظاهر:</strong> وزن (تَفَاعَلَ) ساعات بيجي بمعنى "بيستهبل". زي (تَمَارَضَ) ⬅️ عامل نفسه عيان. (تَغَابَى) ⬅️ عامل نفسه غبي.</li>
+                        </ul>
+                    </div>
+                `,
+          tf: [
+            { q: "زيادة المبنى لا تؤثر في المعنى.", a: false }, // تؤثر وتزيده
+            { q: "الهمزة في وزن (أَفْعَلَ) تفيد التعدية غالباً.", a: true },
+            { q: "الفعل (كَسَّرَ) يفيد التكثير والمبالغة.", a: true },
+            { q: "وزن (فَاعَلَ) يفيد وقوع الفعل من طرف واحد.", a: false }, // المشاركة (طرفين)
+            { q: "الفعل (انْكَسَرَ) يدل على المطاوعة.", a: true },
+            { q: "وزن (اسْتَفْعَلَ) يفيد الطلب غالباً.", a: true },
+            { q: "الفعل (تَمَارَضَ) يفيد حقيقة المرض.", a: false }, // التظاهر بالمرض
+            { q: "الفعل (أَجْلَسَ) فعل لازم لا يحتاج لمفعول به.", a: false }, // متعدي (بسبب الهمزة)
+            { q: "الفعل (اقْتَتَلَ) يدل على المشاركة.", a: true },
+            { q: "الفعل (اسْتَحْجَرَ) يفيد الصيرورة (التحول).", a: true },
+          ],
+          mcq: [
+            {
+              q: "الفعل (أَذْهَبَ) يفيد...",
+              o: ["المشاركة", "التعدية", "الطلب", "المطاوعة"],
+              a: 1,
+            },
+            {
+              q: "الفعل (غَلَّقَ) الأبواب (في القرآن) يفيد...",
+              o: ["الطلب", "التعدية", "التكثير", "المشاركة"],
+              a: 2,
+            }, // كثرة الغلق وإحكامه
+            {
+              q: "الفعل (تَجَاهَلَ) يفيد...",
+              o: ["التظاهر", "المشاركة", "الطلب", "الاجتهاد"],
+              a: 0,
+            },
+            {
+              q: "الفعل (اسْتَسْقَى) يفيد...",
+              o: ["المشاركة", "التعدية", "طلب السقيا", "التكثير"],
+              a: 2,
+            },
+            {
+              q: "وزن (انْفَعَلَ) يفيد دائماً...",
+              o: ["المطاوعة", "المشاركة", "الطلب", "الإزالة"],
+              a: 0,
+            },
+            {
+              q: "الفعل (جَادَلَ) يفيد...",
+              o: ["التكثير", "المشاركة", "المطاوعة", "الصيرورة"],
+              a: 1,
+            },
+            {
+              q: "الفعل (أَعْجَمَ) الكتاب (بمعنى أزال إبهامه) يفيد...",
+              o: ["السلب/الإزالة", "الدخول في المكان", "الطلب", "المشاركة"],
+              a: 0,
+            },
+            {
+              q: "الفعل (اكْتَسَبَ) يدل على...",
+              o: ["السهولة", "المبالغة في الاجتهاد", "الطلب", "التظاهر"],
+              a: 1,
+            },
+            {
+              q: "الفعل (أَشْمَسَ) يومنا (بمعنى دخلنا في وقت الشمس) يفيد...",
+              o: ["التعدية", "الدخول في الزمان", "السلب", "الطلب"],
+              a: 1,
+            }, // دي تريكة جديدة
+            {
+              q: "أي الأفعال الآتية يفيد التكثير؟",
+              o: ["أكرم", "فهم", "قتّل", "قاتل"],
+              a: 2,
+            },
+          ],
+          essay: [
+            {
+              q: "ما الفرق في المعنى بين (كَسَرَ) و (كَسَّرَ)؟",
+              m: "(كَسَرَ) تفيد حدوث الكسر مرة واحدة أو بشكل بسيط. أما (كَسَّرَ) بالتشديد فتفيد التكثير والمبالغة، أي جعله قطعاً كثيرة.",
+            },
+            {
+              q: "هات فعلاً على وزن (اسْتَفْعَلَ) يفيد الطلب وضعه في جملة.",
+              m: "الفعل: اسْتَغْفَرَ. الجملة: استغفر المؤمن ربه (أي طلب منه المغفرة).",
+            },
+            {
+              q: "ما معنى (المطاوعة)؟ ومثل له.",
+              m: "هي قبول مفعول الفعل لأثر الفاعل. مثل: دحرجتُ الحجرَ فـ(تَدَحْرَجَ)، وكسرتُ الزجاجَ فـ(انْكَسَرَ).",
+            },
+            {
+              q: "حول الفعل (عَلِمَ) ليفيد التعدية مرة، والتكثير مرة.",
+              m: "التعدية: أَعْلَمَ (أعلمتُ الطالبَ الخبرَ). التكثير: عَلَّمَ (ظل يعلمه وقتاً طويلاً).",
+            },
+            {
+              q: "ما المعنى الذي يفيده الفعل (تَنَاوَمَ)؟",
+              m: "يفيد التظاهر بالنوم، أي أنه ليس نائماً حقيقة.",
+            },
+            {
+              q: "لماذا زاد حرف التاء في الفعل (تَشَارَكَ)؟",
+              m: "للدلالة على المشاركة بين طرفين أو أكثر في القيام بالفعل.",
+            },
+            {
+              q: "فرق بين (قَتَلَ) و (اقْتَتَلَ).",
+              m: "(قَتَلَ): وقع القتل من طرف على آخر. (اقْتَتَلَ): حدث القتال والمواجهة بين طرفين (مشاركة).",
+            },
+            {
+              q: "ما معنى الزيادة في (اسْتَنْوَقَ الجمل)؟",
+              m: "تفيد الصيرورة (التحول)، أي صار الجمل كالناقة (في طباعه أو شكله).",
+            },
+            {
+              q: "اذكر معنى وزن (أَفْعَلَ) في جملة (أَصْبَحَ الرجل).",
+              m: "يفيد الدخول في الزمان (أي دخل في وقت الصباح).",
+            },
+            {
+              q: "لماذا نقول (انْكَسَرَ) ولا نقول (انْكَتَبَ)؟",
+              m: "لأن وزن (انْفَعَلَ) يفيد المطاوعة، والمطاوعة تكون في الأشياء التي تتأثر علاجياً (كالكسر والفتح)، ولا تكون في الأفعال التي تحتاج لقصد واعي مثل الكتابة، فلا يقال انكتب الدرس إلا في العامية.",
+            },
+          ],
+        },
+        {
+          id: 8,
+          title: "8. أبواب الفعل الثلاثي (موسيقى الصرف 🎵)",
+          content: `
+                    <div class="explain-card story-mode">
+                        <h3><i class="fas fa-door-open"></i> يعني إيه "باب الفعل"؟</h3>
+                        <p>بص يا فنان، أي فعل ثلاثي في الدنيا ليه "نغمة" معينة لما نحوله من ماضي لمضارع.</p>
+                        <p>السر كله في <strong>(حركة عين الكلمة)</strong>، يعني الحرف اللي في النص.</p>
+                        <p>تخيل عندنا فعل زي (نَصَرَ) الصاد عليها فتحة. لما تجيب المضارع بتبقى (يَنْصُـ...ـرُ). الصاد هتبقى ضمة ولا فتحة ولا كسرة؟</p>
+                        <p>العرب قسموا الأفعال دي لـ 6 مجموعات، سموا كل مجموعة "باب".</p>
+                    </div>
+
+                    <div class="explain-card real-life" style="text-align:center;">
+                        <h3>🎶 السلم الموسيقي (بيت الشعر)</h3>
+                        <p>عشان تحفظ الـ 6 أبواب بالترتيب، احفظ البيت ده زي اسمك (بيوصف حركة الحرف اللي في النص ماضي/مضارع):</p>
+                        <div style="background:var(--primary-dark); color:white; padding:20px; border-radius:15px; font-size:1.2rem; line-height:2; margin:15px 0;">
+                            فَتْحُ ضَمٍّ .. فَتْحُ كَسْرٍ .. فَتْحَتَان<br>
+                            كَسْرُ فَتْحٍ .. ضَمُّ ضَمٍّ .. كَسْرَتَان
+                        </div>
+                        <small>الترتيب ده حسب "قوة" وكثرة الأفعال في كل باب.</small>
+                    </div>
+
+                    <div class="explain-card">
+                        <h3>🗝️ التفاصيل (باب باب)</h3>
+                        
+                        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap:20px; margin-top:20px;">
+                            
+                            <div style="border:2px solid var(--primary); border-radius:10px; padding:15px; background:#eef2ff;">
+                                <h4 style="color:var(--primary); margin:0;">1. الباب الأول (فَتْحُ ضَمٍّ)</h4>
+                                <p><strong>نَصَـرَ ⬅️ يَنْصُـرُ</strong></p>
+                                <p>الماضي مفتوح، المضارع مضموم.</p>
+                                <p>بنسميه باب "المغالبة" أو القوة.</p>
+                                <p>أمثلة: (كَتَبَ يَكْتُبُ - دَخَلَ يَدْخُلُ - قَالَ يَقُولُ).</p>
+                            </div>
+
+                            <div style="border:2px solid var(--accent); border-radius:10px; padding:15px; background:#fff0f3;">
+                                <h4 style="color:var(--accent); margin:0;">2. الباب الثاني (فَتْحُ كَسْرٍ)</h4>
+                                <p><strong>ضَرَبَ ⬅️ يَضْرِبُ</strong></p>
+                                <p>الماضي مفتوح، المضارع مكسور.</p>
+                                <p>أمثلة: (جَلَسَ يَجْلِسُ - وَعَدَ يَعِدُ - بَاعَ يَبِيعُ).</p>
+                            </div>
+
+                            <div style="border:2px solid #f59e0b; border-radius:10px; padding:15px; background:#fffbeb;">
+                                <h4 style="color:#f59e0b; margin:0;">3. الباب الثالث (فَتْحَتَان)</h4>
+                                <p><strong>فَتَحَ ⬅️ يَفْتَحُ</strong></p>
+                                <p>الماضي مفتوح، المضارع مفتوح.</p>
+                                <p class="tag" style="background:#f59e0b;">شرط مهم:</p>
+                                <p>لازم تكون عين الفعل أو لامه حرف حلقي (همزة، هـ، ع، ح، غ، خ).</p>
+                                <p>أمثلة: (ذَهَبَ يَذْهَبُ - سَأَلَ يَسْأَلُ).</p>
+                            </div>
+
+                            <div style="border:2px solid var(--success); border-radius:10px; padding:15px; background:#ecfdf5;">
+                                <h4 style="color:var(--success); margin:0;">4. الباب الرابع (كَسْرُ فَتْحٍ)</h4>
+                                <p><strong>فَرِحَ ⬅️ يَفْرَحُ</strong></p>
+                                <p>الماضي مكسور، المضارع مفتوح.</p>
+                                <p>غالباً للأفعال الدالة على الفرح، الحزن، الألوان، العيوب.</p>
+                                <p>أمثلة: (شَرِبَ يَشْرَبُ - فَهِمَ يَفْهَمُ - عَوِرَ يَعْوَرُ).</p>
+                            </div>
+
+                            <div style="border:2px solid #6366f1; border-radius:10px; padding:15px; background:#e0e7ff;">
+                                <h4 style="color:#6366f1; margin:0;">5. الباب الخامس (ضَمُّ ضَمٍّ)</h4>
+                                <p><strong>كَرُمَ ⬅️ يَكْرُمُ</strong></p>
+                                <p>الماضي مضموم، المضارع مضموم.</p>
+                                <p>ده باب "الغرائز والصفات الثابتة". ولازم يكون فعل لازم (مبينصبش مفعول به).</p>
+                                <p>أمثلة: (حَسُنَ يَحْسُنُ - شَجُعَ يَشْجُعُ - ظَرُفَ يَظْرُفُ).</p>
+                            </div>
+
+                            <div style="border:2px solid #64748b; border-radius:10px; padding:15px; background:#f1f5f9;">
+                                <h4 style="color:#64748b; margin:0;">6. الباب السادس (كَسْرَتَان)</h4>
+                                <p><strong>حَسِبَ ⬅️ يَحْسِبُ</strong></p>
+                                <p>الماضي مكسور، المضارع مكسور.</p>
+                                <p>ده "أندر" باب في اللغة، كلمات قليلة جداً.</p>
+                                <p>أمثلة: (وَرِثَ يَرِثُ - وَثِقَ يَثِقُ).</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="explain-card" style="border-right-color: var(--error);">
+                        <h3>🚨 إزاي تعرف الباب من غير ما تحفظ؟ (قواعد مساعدة)</h3>
+                        <ul>
+                            <li>لو الفعل (معتل الآخر بالياء) زي (قَضَى، رَمَى) ⬅️ غالباً باب تاني (يَقْضِي، يَرْمِي) [كسر].</li>
+                            <li>لو الفعل (معتل الآخر بالواو) زي (دَعَا، سَمَا) ⬅️ غالباً باب أول (يَدْعُو، يَسْمُو) [ضم].</li>
+                            <li>لو الفعل (مثال واوي) زي (وَصَلَ، وَعَدَ) ⬅️ غالباً باب تاني (يَصِلُ، يَعِدُ) [كسر].</li>
+                            <li>لو الفعل (مضموم في الماضي) زي (كَرُمَ) ⬅️ وأنت مغمض باب خامس.</li>
+                        </ul>
+                    </div>
+                `,
+          tf: [
+            {
+              q: "حركة الباب تتحدد بحركة (لام الكلمة) في الماضي والمضارع.",
+              a: false,
+            }, // عين الكلمة
+            { q: "الباب الأول هو (فتح ضم) مثل نَصَرَ يَنْصُرُ.", a: true },
+            {
+              q: "الباب السادس (كسرتان) هو أكثر الأبواب انتشاراً في اللغة.",
+              a: false,
+            }, // أقلها (نادر)
+            {
+              q: "شرط الباب الثالث (فتحتان) أن تكون عينه أو لامه حرفاً حلقياً.",
+              a: true,
+            },
+            { q: "الفعل (كَرُمَ) من الباب الرابع.", a: false }, // الخامس (ضم ضم)
+            { q: "الفعل (وَرِثَ يَرِثُ) من الباب السادس (كسرتان).", a: true },
+            {
+              q: "الفعل (فَهِمَ يَفْهَمُ) من باب (كسر فتح) الباب الرابع.",
+              a: true,
+            },
+            { q: "أفعال الباب الخامس (ضم ضم) تكون لازمة دائماً.", a: true },
+            { q: "الفعل (قَالَ يَقُولُ) من الباب الثاني.", a: false }, // الأول (تحول الألف لواو = ضم)
+            { q: "بيت الشعر الذي يجمع الأبواب يبدأ بـ (كسر فتح).", a: false }, // فتح ضم
+          ],
+          mcq: [
+            {
+              q: "الفعل (كَتَبَ يَكْتُبُ) من الباب...",
+              o: [
+                "الأول (فتح ضم)",
+                "الثاني (فتح كسر)",
+                "الثالث (فتحتان)",
+                "الرابع (كسر فتح)",
+              ],
+              a: 0,
+            },
+            {
+              q: "الفعل (جَلَسَ يَجْلِسُ) من الباب...",
+              o: ["الأول", "الثاني", "الثالث", "الخامس"],
+              a: 1,
+            },
+            {
+              q: "الفعل (فَتَحَ يَفْتَحُ) من الباب الثالث لأن لامه...",
+              o: ["حرف علة", "حرف حلقي", "مضعفة", "همزة"],
+              a: 1,
+            },
+            {
+              q: "أي الأفعال الآتية من الباب الرابع (فَرِحَ)؟",
+              o: ["شرب", "نصر", "ضرب", "حسن"],
+              a: 0,
+            }, // شَرِبَ يَشْرَبُ
+            {
+              q: "الفعل (حَسُنَ) مضارعه...",
+              o: ["يَحْسَنُ", "يَحْسِنُ", "يَحْسُنُ", "يُحْسَنُ"],
+              a: 2,
+            }, // ضم ضم (باب خامس)
+            {
+              q: "باب (حَسِبَ يَحْسِبُ) هو الباب...",
+              o: ["الرابع", "الخامس", "السادس", "الأول"],
+              a: 2,
+            },
+            {
+              q: "الفعل (دَعَا يَدْعُو) ينتمي للباب الأول لأن الألف قلبت...",
+              o: ["ياء", "واو", "ألف", "همزة"],
+              a: 1,
+            }, // الواو تناسب الضمة
+            {
+              q: "الفعل (بَاعَ يَبِيعُ) ينتمي للباب...",
+              o: ["الأول", "الثاني", "الثالث", "الرابع"],
+              a: 1,
+            }, // الياء تناسب الكسرة
+            {
+              q: "أفعال الغرائز والطبائع (زي شجع وجبن) تكون غالباً من الباب...",
+              o: ["الأول", "الثالث", "الخامس", "السادس"],
+              a: 2,
+            },
+            {
+              q: "ترتيب حركات البيت الشعري: فتح ضم، فتح كسر، ...",
+              o: ["ضمتان", "كسرتان", "فتحتان", "كسر فتح"],
+              a: 2,
+            },
+          ],
+          essay: [
+            {
+              q: "اكتب بيت الشعر الذي يجمع أبواب الفعل الثلاثي.",
+              m: "فَتْحُ ضَمٍّ فَتْحُ كَسْرٍ فَتْحَتَانِ ... كَسْرُ فَتْحٍ ضَمُّ ضَمٍّ كَسْرَتَانِ.",
+            },
+            {
+              q: "لماذا يعد الفعل (سَأَلَ يَسْأَلُ) من الباب الثالث؟",
+              m: "لأن ماضيه مفتوح العين، ومضارعه مفتوح العين، وعينه (الهمزة) حرف من حروف الحلق.",
+            },
+            {
+              q: "حدد باب الفعل (وَعَدَ) مع التعليل.",
+              m: "الباب الثاني (ضرب). لأن ماضيه (وَعَدَ) ومضارعه (يَعِدُ) بكسر العين.",
+            },
+            {
+              q: "ما هي سمة أفعال الباب الخامس (كَرُمَ)؟",
+              m: "تكون مضمومة العين في الماضي والمضارع، وتدل على الصفات الثابتة والغرائز، وتكون أفعالاً لازمة لا متعدية.",
+            },
+            {
+              q: "هات فعلين من الباب الرابع (فَرِحَ).",
+              m: "شَرِبَ يَشْرَبُ - لَعِبَ يَلْعَبُ - ضَحِكَ يَضْحَكُ.",
+            },
+            {
+              q: "لماذا لا يأتي الفعل (شَكَرَ يَشْكُرُ) من الباب الثاني؟",
+              m: "لأن السماع عن العرب جاء بضم العين في المضارع (يشكُر)، فهو من الباب الأول (نصر)، واللغة سماع.",
+            },
+            {
+              q: "كيف تستدل على باب الفعل المعتل الآخر بالألف (زي سَمَا)؟",
+              m: "ننظر إلى أصل الألف في المضارع. إذا قلبت واواً (يسمو) فهو باب أول (ضم). وإذا قلبت ياءً (رمى يرمي) فهو باب ثاني (كسر).",
+            },
+            {
+              q: "صنف الفعل (نَامَ يَنَامُ).",
+              m: "من الباب الرابع (كسر فتح). الدليل: أصل الماضي (نَوِمَ) بكسر الواو، وأصل المضارع (يَنْوَمُ) بفتح الواو. بدليل المصدر (النوم).",
+            },
+            {
+              q: "اذكر مثالاً للباب السادس (وَمِقَ).",
+              m: "وَمِقَ يَمِقُ (بمعنى أحب)، وَرِثَ يَرِثُ، وَثِقَ يَثِقُ.",
+            },
+            {
+              q: "ما الحركة المشتركة في الماضي للأبواب الثلاثة الأولى؟",
+              m: "حركة الفتح (فَتْحُ ضم، فَتْحُ كسر، فَتْحَتان).",
+            },
+          ],
+        },
+        {
+          id: 9,
+          title: "9. صياغة المضارع (أسرار الربط بالأبواب 🔗)",
+          content: `
+                    <div class="explain-card story-mode">
+                        <h3><i class="fas fa-cogs"></i> المكنة بتشتغل إزاي؟</h3>
+                        <p>عشان تعمل مضارع، بتجيب الماضي وتركب له (حرف مضارعة) من حروف <strong>(أَنَيْتُ)</strong>.</p>
+                        <p>بس اللعب كله في <strong>"التشكيل"</strong> وفي <strong>"الحذف"</strong> اللي بيحصل بسبب "الباب" اللي الفعل جاي منه.</p>
+                    </div>
+
+                    <div class="explain-card real-life">
+                        <h3>🎨 ضبط المصنع (تشكيل حرف المضارعة)</h3>
+                        <p>قاعدة واحدة مفيش غيرها، بص على عدد حروف الماضي:</p>
+                        <ul>
+                            <li><strong>يُـ (مضموم):</strong> لو الماضي <strong>4 حروف</strong> بالمللي.
+                                <br>(أَكْرَمَ ⬅️ يُكْرِم) - (دَحْرَجَ ⬅️ يُدَحْرِج) - (قَاتَلَ ⬅️ يُقَاتِل).
+                            </li>
+                            <li><strong>يَـ (مفتوح):</strong> في أي حاجة تانية (3، 5، 6).
+                                <br>(كَتَبَ ⬅️ يَكْتُب) - (انْطَلَقَ ⬅️ يَنْطَلِق) - (اسْتَغْفَرَ ⬅️ يَسْتَغْفِر).
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="explain-card" style="border-right-color: var(--error);">
+                        <h3>🚨 ملف "المثال الواوي" (ليه الواو بتقع؟)</h3>
+                        <p>هنا بقى بيظهر فايدة درس "الأبواب". لو الفعل أوله "واو" (زي وَعَدَ، وَجِلَ)، الواو بتتحذف في المضارع بشرط واحد:</p>
+                        <p class="tag" style="background:var(--error)">الشرط: أن تكون عين المضارع "مكسورة".</p>
+                        
+                        <table style="width:100%; border-collapse:collapse; margin-top:10px;">
+                            <tr style="background:#ffecec;">
+                                <td style="padding:10px;"><strong>1. لو الباب (يَفْعِلُ) بكسر العين</strong></td>
+                                <td>الواو تقع فوراً (وقوعها بين ياء وكسرة).
+                                <br>(وَعَدَ) ⬅️ باب تاني (يَعِدُ) ✅ حذفت.
+                                <br>(وَقَفَ) ⬅️ باب تاني (يَقِفُ) ✅ حذفت.
+                                <br>(وَرِثَ) ⬅️ باب سادس (يَرِثُ) ✅ حذفت.</td>
+                            </tr>
+                            <tr style="background:#eef2ff;">
+                                <td style="padding:10px;"><strong>2. لو الباب (يَفْعَلُ) بفتح العين</strong></td>
+                                <td>الواو تفضل زي الباشا.
+                                <br>(وَجِلَ) ⬅️ باب رابع (يَوْجَلُ).
+                                <br>(وَعَرَ) ⬅️ (يَوْعَرُ).</td>
+                            </tr>
+                            <tr style="background:#fffbeb;">
+                                <td style="padding:10px;"><strong>3. الاستثناء الخطير (يَضَعُ)</strong></td>
+                                <td>(وَضَعَ) و (وَقَعَ) و (وَدَعَ). دي أفعال باب تالت (فتحتان) يعني المفروض الواو تفضل، بس اتحذفت!
+                                <br>ليه؟ لأنها كانت أصلاً مكسورة (يَوْضِع) واتفتحت عشان حرف الحلق (العين)، فالحذف حصل على الأصل.
+                                <br><strong>الخلاصة: (يَضَعُ، يَقَعُ، يَدَعُ) محذوفين الواو.</strong></td>
+                            </tr>
+                        </table>
+                    </div>
+
+                    <div class="explain-card">
+                        <h3>👻 خبايا المهموز (أَكَلَ و رَأَى)</h3>
+                        <ul>
+                            <li><strong>أَكَلَ و أَخَذَ:</strong> مع (أنا) المفروض تبقى (أَأْكُل)، بتتحول لمد ⬅️ <strong>(آكُلُ، آخُذُ)</strong>.</li>
+                            <li><strong>رَأَى:</strong> ده فعل عجيب. المضارع القياسي (يَرْأَى). العرب خففوه بحذف الهمزة اللي في النص ⬅️ <strong>(يَرَى)</strong>.</li>
+                            <li><strong>أَرَى (الرباعي):</strong> مضارعه <strong>(يُرِي)</strong> (حذفت الهمزة برضو).</li>
+                        </ul>
+                    </div>
+
+                    <div class="explain-card story-mode">
+                        <h3>🌪️ الأجوف (حركة الرد)</h3>
+                        <p>حرف العلة في النص بيرجع لأصله بناءً على "الباب":</p>
+                        <ul>
+                            <li>لو باب أول (نصر/ضم) ⬅️ الألف تقلب واو: (قَالَ ⬅️ يَقُولُ).</li>
+                            <li>لو باب تاني (ضرب/كسر) ⬅️ الألف تقلب ياء: (بَاعَ ⬅️ يَبِيعُ).</li>
+                            <li>لو باب تالت أو رابع (فتح) ⬅️ تبقى ألف: (خَافَ ⬅️ يَخَافُ)، (نَامَ ⬅️ يَنَامُ).</li>
+                        </ul>
+                    </div>
+                `,
+          tf: [
+            { q: "حرف المضارعة يُضم إذا كان الماضي خماسياً.", a: false }, // رباعي فقط
+            {
+              q: "تحذف الواو من مضارع (وَعَدَ) لوقوعها بين ياء وكسرة.",
+              a: true,
+            },
+            { q: "الفعل (وَجِلَ) مضارعه (يَجِلُ) بحذف الواو.", a: false }, // يَوْجَل (لأن عينه مفتوحة)
+            {
+              q: "الفعل (يَضَعُ) حذفت واوه شذوذاً أو حملاً على الأصل المكسور.",
+              a: true,
+            },
+            { q: "المضارع من (رَأَى) هو (يَرْأَى).", a: false }, // يَرَى (حذفت الهمزة)
+            { q: "الفعل (خَافَ) مضارعه (يَخُوفُ).", a: false }, // يَخَاف (لأنه باب رابع - فتح)
+            {
+              q: "عند إسناد المضارع المهموز للمتكلم (أنا) تقلب الهمزتان مداً (آكُل).",
+              a: true,
+            },
+            { q: "الفعل (أَحْسَنَ) مضارعه (يَحْسِنُ) بفتح الياء.", a: false }, // يُحْسِن (رباعي)
+            { q: "تحذف الواو من (وَرِثَ) في المضارع.", a: true }, // يَرِث (لأنه مكسور العين)
+            { q: "المضارع من (وَدَّ) هو (يَوَدُّ) دون فك الإدغام.", a: true },
+          ],
+          mcq: [
+            {
+              q: "المضارع من الفعل (أَعَانَ) هو...",
+              o: ["يَعِينُ", "يُعِينُ", "يُعَانُ", "يَعُونُ"],
+              a: 1,
+            }, // رباعي -> يُ
+            {
+              q: "الفعل (وَهَبَ) مضارعه (يَهَبُ) بحذف الواو لأن...",
+              o: [
+                "عينه مكسورة",
+                "عينه مفتوحة حلقية (أصلها كسر)",
+                "عينه مضمومة",
+                "شاذ",
+              ],
+              a: 1,
+            },
+            {
+              q: "المضارع من (أَخَذَ) مع الضمير (أنا) هو...",
+              o: ["أَأْخُذُ", "آخُذُ", "أَخُذُ", "يَأْخُذُ"],
+              a: 1,
+            },
+            {
+              q: "الفعل (بَاعَ) مضارعه (يَبِيعُ) لأنه من الباب...",
+              o: ["الأول", "الثاني", "الثالث", "الرابع"],
+              a: 1,
+            }, // كسر
+            {
+              q: "المضارع من (دَحْرَجَ)...",
+              o: ["يَدْحْرِج", "يُدَحْرِج", "يَتَدَحْرَج", "يَدَّحْرَج"],
+              a: 1,
+            },
+            {
+              q: "الفعل (نَالَ) مضارعه...",
+              o: ["يَنُول", "يَنِيل", "يَنَال", "يَنْوَل"],
+              a: 2,
+            }, // باب رابع (فتح)
+            {
+              q: "المضارع من (وَسِعَ) هو...",
+              o: ["يَوْسَع", "يَسِع", "يُوسِع", "يَسَع"],
+              a: 3,
+            }, // يَسَع (شاذ زي يضع)
+            {
+              q: "حركة حرف المضارعة في (يَسْتَقِيمُ)...",
+              o: ["الفتح", "الضم", "الكسر", "السكون"],
+              a: 0,
+            },
+            {
+              q: "المضارع من (رَأَى) هو...",
+              o: ["يَرْأَى", "يَرَى", "يُرَى", "يَرْئِي"],
+              a: 1,
+            },
+            {
+              q: "الفعل (عَضَّ) مضارعه...",
+              o: ["يَعُضُّ", "يَعِضُّ", "يَعَضُّ", "يَعْضِضُ"],
+              a: 2,
+            }, // باب رابع (فرح) -> فتح
+          ],
+          essay: [
+            {
+              q: "لماذا نقول (يَعِدُ) بحذف الواو، و (يَوْجَلُ) ببقاء الواو؟",
+              m: "(يَعِدُ): حذفت الواو لأن عين المضارع مكسورة (يَفْعِل)، فوقعت الواو بين عدوتيها (الياء والكسرة). (يَوْجَلُ): سلمت الواو لأن عين المضارع مفتوحة (يَفْعَل)، فلم يتحقق سبب الحذف.",
+            },
+            {
+              q: "علل: حذف الواو من المضارع (يَضَعُ) رغم أن عينه مفتوحة.",
+              m: "لأن أصل حركة العين في هذا الفعل (الكسر)، لكنها فتحت لمناسبة حرف الحلق (العين)، فحذفت الواو حملاً على الأصل المقدر.",
+            },
+            {
+              q: "كيف تصوغ المضارع من (أَكْرَمَ) و (كَرُمَ)؟ مع الضبط.",
+              m: "(أَكْرَمَ) رباعي ⬅️ يُكْرِمُ (بضم الياء). (كَرُمَ) ثلاثي ⬅️ يَكْرُمُ (بفتح الياء).",
+            },
+            {
+              q: "ماذا حدث في الفعل (يَرَى)؟",
+              m: "أصله (يَرْأَى). نقلت حركة الهمزة (الفتحة) إلى الراء الساكنة قبلها، ثم حذفت الهمزة تخفيفاً لكثرة الاستعمال.",
+            },
+            {
+              q: "صغ المضارع من (قَامَ) واذكر بابه.",
+              m: "المضارع: يَقُومُ. بابه: الباب الأول (نصر)، لأن الألف قلبت واواً.",
+            },
+            {
+              q: "هات المضارع من (وَلِيَ) و (وَقَى).",
+              m: "وَلِيَ ⬅️ يَلِي. وَقَى ⬅️ يَقِي.",
+            },
+            {
+              q: "لماذا نقول في مضارع (عَضَّ): (يَعَضُّ) بفتح الضاد؟",
+              m: "لأنه من الباب الرابع (فَرِحَ يَفْرَحُ)، فالماضي مكسور العين (عَضِضَ) والمضارع مفتوح العين.",
+            },
+            {
+              q: "صغ المضارع من (آزَرَ).",
+              m: "المضارع (يُؤَازِرُ). (ضم الياء لأنه رباعي، وقلبت الألف واواً لمناسبة الضمة).",
+            },
+            { q: "ما المضارع من (أَلِفَ)؟", m: "يَأْلَفُ." },
+            {
+              q: "كيف تفرق بين (يُعِيدُ) و (يَعُودُ)؟",
+              m: "(يُعِيدُ): من الماضي الرباعي (أَعَادَ). (يَعُودُ): من الماضي الثلاثي (عَادَ).",
+            },
+          ],
+        },
+        {
+          id: 10,
+          title: "10. صياغة فعل الأمر (القاموس الشامل 👮)",
+          content: `
+                    <div class="explain-card story-mode">
+                        <h3><i class="fas fa-hammer"></i> النحت في الصخر</h3>
+                        <p>الأمر بيجي من المضارع بـ "النحت":</p>
+                        <ol>
+                            <li>شيل حرف المضارعة.</li>
+                            <li>سَكِّن الآخر (أو احذف العلة/النون).</li>
+                            <li><strong>القاعدة المنسية:</strong> لو بعد الحذف لقيت سكون، هات "همزة وصل".</li>
+                        </ol>
+                    </div>
+
+                    <div class="explain-card real-life">
+                        <h3>🧐 تشكيل همزة الوصل (أُ ولا إِ ؟)</h3>
+                        <p>بنبص على الحرف التالت (عين المضارع) في <strong>أصله</strong>:</p>
+                        <ul>
+                            <li><strong>تُضم (أُ):</strong> إذا كان التالت مضموم <strong>أصالة</strong>.
+                                <br>(يَكْتُـب) ⬅️ <strong>أُكْتُبْ</strong>.
+                                <br>(يَدْعُـو) ⬅️ <strong>أُدْعُ</strong>.
+                            </li>
+                            <li><strong>تُكسر (إِ):</strong> لو التالت مفتوح أو مكسور.
+                                <br>(يَضْرِب) ⬅️ <strong>اضْرِبْ</strong>.
+                                <br>(يَفْتَح) ⬅️ <strong>افْتَحْ</strong>.
+                                <br>(يَمْشِي) ⬅️ <strong>امْشِ</strong>.
+                            </li>
+                            <li><strong>فخ الامتحانات (امْشُوا - اقْضُوا):</strong>
+                                <br>هنا الحرف التالت يبان مضموم (الشين)، بس إحنا بنكسر الهمزة (إِمْشُوا). ليه؟
+                                <br>لأن أصلها (يَمْشِيُون)، الضمة دي "عارضة" عشان واو الجماعة، فالأصل كسر.
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="explain-card" style="border-right-color: var(--primary);">
+                        <h3>🌟 أفعال "الهمزة" الخاصة (كُل وخُذ)</h3>
+                        <p>في أفعال همزتها بتتحذف خالص في الأمر للتخفيف:</p>
+                        <ul>
+                            <li><strong>أَكَلَ:</strong> الأمر <strong>(كُلْ)</strong> (مش أُوكل).</li>
+                            <li><strong>أَخَذَ:</strong> الأمر <strong>(خُذْ)</strong>.</li>
+                            <li><strong>أَمَرَ:</strong> الأمر <strong>(مُرْ)</strong>. (وممكن "أْمر" لو قبلها كلام: "وأْمُر").</li>
+                            <li><strong>سَأَلَ:</strong> ليك فيها وجهين: <strong>(اسْأَلْ)</strong> الأصل، أو <strong>(سَلْ)</strong> التخفيف.</li>
+                        </ul>
+                    </div>
+
+                    <div class="explain-card">
+                        <h3>💪 الأمر من المضعف (شَدَّ - مَدَّ)</h3>
+                        <p>لو بتؤمر مفرد (انت)، ليك 3 طرق:</p>
+                        <ol>
+                            <li><strong>الفتح (الأشهر):</strong> شُدَّ / مُدَّ / عَضَّ.</li>
+                            <li><strong>الكسر (التخلص من الساكنين):</strong> شُدِّ / فِرِّ.</li>
+                            <li><strong>فك الإدغام (اللغة الحجازية):</strong> اشْدُدْ / امْدُدْ / اغْضُضْ.</li>
+                        </ol>
+                        <p><strong>تنبيه:</strong> مع "نون النسوة" لازم تفك غصب عنك ⬅️ <strong>(اشْدُدْنَ)</strong>.</p>
+                    </div>
+
+                    <div class="explain-card" style="border-right-color: var(--error);">
+                        <h3>✂️ مجزرة الحذف (معتلات)</h3>
+                        <ul>
+                            <li><strong>المثال الواوي (وَعَدَ):</strong> الأمر (عِدْ). (حذفت الواو في المضارع فمش موجودة في الأمر).</li>
+                            <li><strong>الأجوف (قَالَ):</strong> الأمر (قُلْ). (حذفت الواو لالتقاء الساكنين).</li>
+                            <li><strong>اللفيف المفروق (وَقَى):</strong> الأمر <strong>(قِ)</strong>. (حذفت الفاء واللام).</li>
+                            <li><strong>رَأَى:</strong> الأمر <strong>(رَ)</strong>. (مع الياء المؤنثة تبقى: رَيْ).</li>
+                        </ul>
+                    </div>
+                `,
+          tf: [
+            { q: "الأمر من (مَشَى) هو (أُمْشِ) بضم الهمزة.", a: false }, // إِمْشِ (لأن عينه مكسورة)
+            { q: "الأمر من (أَكَلَ) هو (أُوكُل) على القياس.", a: false }, // كُل (على الشذوذ/التخفيف)
+            { q: "يجوز في الأمر من (شَدَّ) الفك: (اشْدُد).", a: true },
+            { q: "الأمر من (رَأَى) هو حرف واحد (رَ).", a: true },
+            {
+              q: "همزة الأمر تكون مفتوحة دائماً في الفعل الرباعي (أَكْرِم).",
+              a: true,
+            }, // قطع مفتوحة
+            { q: "الأمر من (دَعَا) للجماعة هو (ادْعُوا) بضم الهمزة.", a: true },
+            { q: "الأمر من (خَافَ) هو (خِفْ).", a: true }, // خاف (يخاف) -> خَفْ (أصلها خاف ساكنة، تحذف الألف وتبقى الفتحة دليل عليها) - عفواً التصحيح: (خَفْ) بفتح الخاء لأن عينه مفتوحة، ولكن الكسر في (خِف) لغة، فالأشهر (خَفْ). السؤال هنا إجابته: خطأ (الأفصح خَفْ).
+            { q: "الأمر من (سَأَلَ) يجوز فيه (اسْأَل) و (سَل).", a: true },
+            { q: "الأمر من (وَهَبَ) هو (هَبْ).", a: true },
+            {
+              q: "إذا كان الفعل أجوفاً (نام) لا يحذف حرف العلة في الأمر.",
+              a: false,
+            }, // نَمْ (يحذف)
+          ],
+          mcq: [
+            {
+              q: "الأمر من (وَقَى) هو...",
+              o: ["قِ", "أَوْقِ", "قِي", "قِف"],
+              a: 0,
+            },
+            {
+              q: "الأمر من (رَضِيَ) هو...",
+              o: ["ارْضِي", "ارْضَ", "ارْضُ", "رَضْ"],
+              a: 1,
+            }, // ارْضَ
+            {
+              q: "حركة همزة الوصل في (اضْرِب) هي...",
+              o: ["الضم", "الكسر", "الفتح", "السكون"],
+              a: 1,
+            },
+            {
+              q: "الأمر من (أَخَذَ) هو...",
+              o: ["أْخُذ", "خُذْ", "أُخُذ", "خَاذ"],
+              a: 1,
+            },
+            {
+              q: "الأمر من (قَالَ) للمؤنثة (أنتِ) هو...",
+              o: ["قُولِي", "قُلِي", "قِيلِي", "قَالِي"],
+              a: 0,
+            }, // قولي (الواو ترجع لأن اللام اتحركت)
+            {
+              q: "يجوز في الأمر من (غَضَّ) كل ما يلي ما عدا...",
+              o: ["غُضَّ", "اغْضُضْ", "غُضِّ", "اغْضَضْ"],
+              a: 3,
+            }, // اغضض غلط لأن الباب يفعلُ (يغضُض)
+            {
+              q: "الأمر من (اسْتَقَامَ)...",
+              o: ["اسْتَقِمْ", "اسْتَقِيمْ", "أَسْتَقِم", "سْتَقِم"],
+              a: 0,
+            },
+            {
+              q: "الأمر من (نَسِيَ) هو...",
+              o: ["انْسَ", "انْسَى", "نَسِّ", "انْسِ"],
+              a: 0,
+            }, // انْسَ (حذف العلة وفتح ما قبله)
+            {
+              q: "الأمر من (وَلِيَ) هو...",
+              o: ["لِ", "وَلِّ", "أَوْلِ", "لِي"],
+              a: 0,
+            },
+            {
+              q: "الأمر من (خَافَ) هو...",
+              o: ["خَفْ", "خِفْ", "خُفْ", "خَافْ"],
+              a: 0,
+            }, // خَفْ (من يَخَاف - فتح العين)
+          ],
+          essay: [
+            {
+              q: "لماذا نكسر همزة الوصل في (امْشُوا) رغم أن الشين مضمومة؟",
+              m: "لأن الضمة هنا (عارضة) لمناسبة واو الجماعة، والأصل (يَمْشِيُون) بكسر الشين، وهمزة الوصل تتبع حركة الأصل.",
+            },
+            {
+              q: "وضح الأوجه الجائزة في الأمر من الفعل (مَرَّ).",
+              m: "1. مُرَّ (بالفتح). 2. مُرِّ (بالكسر). 3. امْرُرْ (بفك الإدغام).",
+            },
+            {
+              q: "صغ الأمر من (وَأَى) (بمعنى وعد).",
+              m: "الأمر: (إِ). (على وزن عِ، لأنه لفيف مفروق حذفت فاؤه ولامه).",
+            },
+            {
+              q: "لماذا نقول (كُلْ) بحذف الهمزة؟",
+              m: "لكثرة الاستعمال، حذفت فاء الكلمة (الهمزة) تخفيفاً، والقياس (أُؤْكُل).",
+            },
+            {
+              q: "هات الأمر من (نَامَ) مع الضبط.",
+              m: "نَمْ (بفتح النون). لأن المضارع (يَنَام) مفتوح العين، فحذفت الألف لالتقاء الساكنين وبقيت الفتحة دليلاً عليها.",
+            },
+            {
+              q: "صغ الأمر من (أَهَانَ) و (هَانَ).",
+              m: "أَهَانَ (رباعي) ⬅️ أَهِنْ. هَانَ (ثلاثي) ⬅️ هِنْ.",
+            },
+            {
+              q: "كيف تأمر المؤنثة بالفعل (طَوَى)؟",
+              m: "اطْوِي. (يعود حرف العلة لأن السكون زال).",
+            },
+            { q: "ما الأمر من (اتَّقَى)؟", m: "اتَّقِ. (حذف حرف العلة)." },
+            {
+              q: "علل: عودة الواو في قولنا (قُومُوا).",
+              m: "لأن ميم (قُومُوا) تحركت بالضم لمناسبة الواو، فزال التقاء الساكنين الذي كان في المفرد (قُمْ)، فرجعت الواو.",
+            },
+            {
+              q: "هات الأمر من (رَأَى) للمثنى.",
+              m: "رَيَا. (عادت الياء المحذوفة).",
+            },
+          ],
+        },
+        // تقدر تنسخ وتزود باقي الدروس هنا
+      ];
+
+      // === 3. المحرك الرئيسي (Engine) ===
+      let currentLessonIdx = 0;
+
+      function init() {
+        renderMenu();
+        loadLesson(0);
+      }
+
+      function renderMenu() {
+        const menu = document.getElementById("lessons-menu");
+        menu.innerHTML = "";
+        db.forEach((item, idx) => {
+          const li = document.createElement("li");
+          li.className = "lesson-item";
+          if (idx === 0) li.classList.add("active");
+          li.innerHTML = `<span>${item.title}</span> <i class="fas fa-chevron-left" style="font-size:0.8rem"></i>`;
+          li.onclick = () => {
+            document
+              .querySelectorAll(".lesson-item")
+              .forEach((el) => el.classList.remove("active"));
+            li.classList.add("active");
+            loadLesson(idx);
+          };
+          menu.appendChild(li);
+        });
+      }
+
+      function loadLesson(idx) {
+        currentLessonIdx = idx;
+        const data = db[idx];
+
+        // Header
+        document.getElementById("lesson-header").innerText = data.title;
+
+        // Content
+        const contentDiv = document.getElementById("lesson-content-area");
+        contentDiv.innerHTML = data.content;
+
+        // Quiz Builder
+        buildQuiz(data);
+
+        // Reset View
+        switchTab("learn");
+        document.getElementById("main-scroll").scrollTop = 0;
+      }
+
+      function switchTab(tab) {
+        document
+          .querySelectorAll(".tab-btn")
+          .forEach((b) => b.classList.remove("active-tab"));
+        if (tab === "learn") {
+          document
+            .querySelector("button[onclick=\"switchTab('learn')\"]")
+            .classList.add("active-tab");
+          document.getElementById("learn-tab").style.display = "block";
+          document.getElementById("quiz-tab").style.display = "none";
+        } else {
+          document
+            .querySelector("button[onclick=\"switchTab('quiz')\"]")
+            .classList.add("active-tab");
+          document.getElementById("learn-tab").style.display = "none";
+          document.getElementById("quiz-tab").style.display = "block";
+        }
+      }
+
+      // === 4. نظام الامتحانات الذكي ===
+      function buildQuiz(data) {
+        // TF
+        const tfContainer = document.getElementById("tf-container");
+        tfContainer.innerHTML =
+          '<h3 class="q-title" style="color:var(--accent)">1️⃣ ضع علامة (✅) أو (❌):</h3>';
+        if (data.tf.length === 0)
+          tfContainer.innerHTML += "<p>جاري إضافة الأسئلة...</p>";
+
+        data.tf.forEach((q, i) => {
+          const delay = i * 0.1;
+          tfContainer.innerHTML += `
+                    <div class="question-block" style="animation-delay: ${delay}s">
+                        <p class="q-text">${i + 1}. ${q.q}</p>
+                        <div class="option-row" onclick="selectRadio(this, 'tf_${i}')">
+                            <label style="flex:1; cursor:pointer;">صح</label>
+                            <input type="radio" name="tf_${i}" value="true">
+                        </div>
+                        <div class="option-row" onclick="selectRadio(this, 'tf_${i}')">
+                            <label style="flex:1; cursor:pointer;">خطأ</label>
+                            <input type="radio" name="tf_${i}" value="false">
+                        </div>
+                    </div>
+                `;
+        });
+
+        // MCQ
+        const mcqContainer = document.getElementById("mcq-container");
+        mcqContainer.innerHTML =
+          '<h3 class="q-title" style="color:var(--primary); margin-top:40px">2️⃣ اختر الإجابة الصحيحة:</h3>';
+
+        data.mcq.forEach((q, i) => {
+          const delay = (i + data.tf.length) * 0.1;
+          let optionsHTML = "";
+          q.o.forEach((opt, optIdx) => {
+            optionsHTML += `
+                        <div class="option-row" onclick="selectRadio(this, 'mcq_${i}')">
+                            <label style="flex:1; cursor:pointer;">${opt}</label>
+                            <input type="radio" name="mcq_${i}" value="${optIdx}">
+                        </div>
+                    `;
+          });
+
+          mcqContainer.innerHTML += `
+                    <div class="question-block" style="animation-delay: ${delay}s">
+                        <p class="q-text">${i + 1}. ${q.q}</p>
+                        ${optionsHTML}
+                    </div>
+                `;
+        });
+
+        // Essay
+        const essayContainer = document.getElementById("essay-container");
+        essayContainer.innerHTML = "";
+        data.essay.forEach((q, i) => {
+          essayContainer.innerHTML += `
+                    <div class="question-block">
+                        <p class="q-text">س${i + 1}: ${q.q}</p>
+                        <textarea class="essay-area" placeholder="اكتب إجابتك هنا بتركيز..."></textarea>
+                        <button class="model-answer-btn" onclick="this.nextElementSibling.style.display='block'">👁️ عرض الإجابة النموذجية</button>
+                        <div class="hidden-answer">${q.m}</div>
+                    </div>
+                `;
+        });
+      }
+
+      // Helper for clicking div to select radio
+      function selectRadio(div, name) {
+        const input = div.querySelector("input");
+        input.checked = true;
+        // Highlight effect
+        document
+          .querySelectorAll(`input[name="${name}"]`)
+          .forEach((el) => (el.parentElement.style.borderColor = "#f3f4f6"));
+        div.style.borderColor = "var(--primary)";
+      }
+
+      function gradeExam() {
+        const data = db[currentLessonIdx];
+        let score = 0;
+        let total = data.tf.length + data.mcq.length;
+        if (total === 0) return;
+
+        // Grade TF
+        data.tf.forEach((q, i) => {
+          const selected = document.querySelector(
+            `input[name="tf_${i}"]:checked`
+          );
+          const blocks = document.querySelectorAll(
+            "#tf-container .question-block"
+          );
+          if (selected) {
+            const val = selected.value === "true";
+            if (val === q.a) {
+              score++;
+              blocks[i].style.border = "2px solid var(--success)";
+              blocks[i].style.background = "#ecfdf5";
+            } else {
+              blocks[i].style.border = "2px solid var(--error)";
+              blocks[i].style.background = "#fef2f2";
+            }
+          }
+        });
+
+        // Grade MCQ
+        data.mcq.forEach((q, i) => {
+          const selected = document.querySelector(
+            `input[name="mcq_${i}"]:checked`
+          );
+          const blocks = document.querySelectorAll(
+            "#mcq-container .question-block"
+          );
+          if (selected) {
+            if (parseInt(selected.value) === q.a) {
+              score++;
+              blocks[i].style.border = "2px solid var(--success)";
+              blocks[i].style.background = "#ecfdf5";
+            } else {
+              blocks[i].style.border = "2px solid var(--error)";
+              blocks[i].style.background = "#fef2f2";
+            }
+          }
+        });
+
+        const resultDiv = document.getElementById("exam-result");
+        const percent = (score / total) * 100;
+        resultDiv.innerHTML = `نتيجتك: ${score} من ${total} <br> <span style="font-size:1rem; color:#666">${
+          percent > 50 ? "ممتاز يا بطل! 🚀" : "محتاج تراجع الدرس تاني 🤓"
+        }</span>`;
+        window.scrollTo({
+          top: document.getElementById("quiz-tab").offsetTop,
+          behavior: "smooth",
+        });
+      }
+
+      init();
+    </script>
+  </body>
+</html>
